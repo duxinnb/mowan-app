@@ -14,7 +14,7 @@ class UpdateRequiredScreen extends StatelessWidget {
     this.openConversionTool,
   });
 
-  static const conversionToolUrl = 'https://kelivo.psycheas.top/tools';
+  static const conversionToolUrl = 'https://token.duxinapi.cn/';
 
   final String diagnosticCode;
 

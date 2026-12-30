@@ -207,7 +207,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storageSpaceClearDisplacedDatabasesConfirmMessage =>
-      'Удалить эти отложенные базы данных? Kelivo сохранил их при пересоздании своей базы данных, и они могут быть единственной сохранившейся копией этих чатов и настроек. Это действие нельзя отменить.';
+      'Удалить эти отложенные базы данных? 轻舟 BOT сохранил их при пересоздании своей базы данных, и они могут быть единственной сохранившейся копией этих чатов и настроек. Это действие нельзя отменить.';
 
   @override
   String get storageSpaceRestoreTracesHint =>
@@ -1703,7 +1703,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupPageChooseExternalFolder =>
-      'Выберите iCloud Drive или папку вне «На моём iPhone > Kelivo». Файлы в папке Kelivo удаляются вместе с приложением. Резервная копия не сохранена.';
+      'Выберите iCloud Drive или папку вне «На моём iPhone > 轻舟 BOT». Файлы в папке 轻舟 BOT удаляются вместе с приложением. Резервная копия не сохранена.';
 
   @override
   String get backupPageChooseNewFile =>
@@ -1788,23 +1788,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupPageRestartContent =>
-      'Импорт выполнен. Перезапустите Kelivo, чтобы безопасно применить изменения.';
+      'Импорт выполнен. Перезапустите 轻舟 BOT, чтобы безопасно применить изменения.';
 
   @override
   String backupPageRestartContentWithSkipped(int count) {
-    return 'Импорт завершён, но пропущено чатов с недопустимым порядком сообщений: $count. Перезапустите Kelivo, чтобы безопасно применить импортированные данные.';
+    return 'Импорт завершён, но пропущено чатов с недопустимым порядком сообщений: $count. Перезапустите 轻舟 BOT, чтобы безопасно применить импортированные данные.';
   }
 
   @override
   String get restartAppFailedMessage =>
-      'Kelivo не удалось перезапустить автоматически. Полностью закройте приложение и откройте его снова.';
+      '轻舟 BOT не удалось перезапустить автоматически. Полностью закройте приложение и откройте его снова.';
 
   @override
   String get backupRestoreRolledBackTitle => 'Восстановление отменено';
 
   @override
   String get backupRestoreRolledBackContent =>
-      'Восстановление не удалось завершить. Kelivo проверил и сохранил ваши прежние данные.';
+      'Восстановление не удалось завершить. 轻舟 BOT проверил и сохранил ваши прежние данные.';
 
   @override
   String get backupRestoreDirectoryBlockedTitle =>
@@ -1822,14 +1822,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupRestoreFailureContent =>
-      'Kelivo не удалось проверить полноту старых или новых данных, поэтому данные чатов не были открыты. Закройте Kelivo и повторите попытку. Если проблема повторяется, сохраните диагностический код для поддержки.';
+      '轻舟 BOT не удалось проверить полноту старых или новых данных, поэтому данные чатов не были открыты. Закройте 轻舟 BOT и повторите попытку. Если проблема повторяется, сохраните диагностический код для поддержки.';
 
   @override
-  String get backupRestoreBusinessLeaseUnavailableTitle => 'Kelivo уже запущен';
+  String get backupRestoreBusinessLeaseUnavailableTitle => '轻舟 BOT уже запущен';
 
   @override
   String get backupRestoreBusinessLeaseUnavailableContent =>
-      'Данные Kelivo всё ещё используются другим процессом приложения. Закройте другие окна Kelivo и перезапустите. Этот процесс не открывал данные чатов.';
+      'Данные 轻舟 BOT всё ещё используются другим процессом приложения. Закройте другие окна 轻舟 BOT и перезапустите. Этот процесс не открывал данные чатов.';
 
   @override
   String get databaseUpgradeTitle => 'Обновление базы данных чатов';
@@ -1850,18 +1850,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Восстановление резервной копии, созданной до обновления';
 
   @override
-  String get databaseUpgradeStageOpen => 'Открытие Kelivo';
+  String get databaseUpgradeStageOpen => 'Открытие 轻舟 BOT';
 
   @override
   String get databaseUpgradeKeepOpen =>
-      'При большой истории чатов это может занять некоторое время. Пожалуйста, не закрывайте Kelivo.';
+      'При большой истории чатов это может занять некоторое время. Пожалуйста, не закрывайте 轻舟 BOT.';
 
   @override
   String get restoreProgressTitle => 'Восстановление резервной копии';
 
   @override
   String get restoreProgressWarning =>
-      'Не закрывайте Kelivo до завершения. Если закрыть его сейчас, при следующем запуске восстановление начнётся заново.';
+      'Не закрывайте 轻舟 BOT до завершения. Если закрыть его сейчас, при следующем запуске восстановление начнётся заново.';
 
   @override
   String get restoreProgressStageCheckingBackup => 'Проверка резервной копии';
@@ -1885,7 +1885,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get restoreProgressStageFinishing => 'Завершение';
 
   @override
-  String get backupRestoreFailureRestartButton => 'Перезапустить Kelivo';
+  String get backupRestoreFailureRestartButton => 'Перезапустить 轻舟 BOT';
 
   @override
   String get backupRestoreFailureCopyButton => 'Копировать диагностический код';
@@ -1952,7 +1952,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupRecoveryResetFailed =>
-      'Не удалось выполнить сброс. Полностью закройте Kelivo и откройте его снова.';
+      'Не удалось выполнить сброс. Полностью закройте 轻舟 BOT и откройте его снова.';
 
   @override
   String get startupRecoveryResetDialogTitle =>
@@ -1960,7 +1960,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupRecoveryResetDialogContent =>
-      'Это не восстановит ваши предыдущие чаты. Kelivo сохранит текущую базу данных и существующие копии и создаст новый пустой список чатов. Чтобы вернуть чаты, отмените действие и выберите локальную копию.';
+      'Это не восстановит ваши предыдущие чаты. 轻舟 BOT сохранит текущую базу данных и существующие копии и создаст новый пустой список чатов. Чтобы вернуть чаты, отмените действие и выберите локальную копию.';
 
   @override
   String get startupRecoveryResetDialogConfirm =>
@@ -2078,7 +2078,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupRecoveryDangerBody =>
-      'Новый старт скрывает текущие данные из вида. Kelivo сохранит старую базу данных и существующие копии для восстановления. Если возможно, сначала экспортируйте копию данных.';
+      'Новый старт скрывает текущие данные из вида. 轻舟 BOT сохранит старую базу данных и существующие копии для восстановления. Если возможно, сначала экспортируйте копию данных.';
 
   @override
   String get startupRecoveryResetAcknowledge =>
@@ -2086,11 +2086,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupDatabaseUpdateRequiredTitle =>
-      'Обновите Kelivo, чтобы продолжить';
+      'Обновите 轻舟 BOT, чтобы продолжить';
 
   @override
   String get startupDatabaseUpdateRequiredContent =>
-      'База данных чатов на этом устройстве была создана более новой версией Kelivo, и эта версия не может её открыть. Ваши данные не изменены. Установите последнюю версию Kelivo и откройте её снова.';
+      'База данных чатов на этом устройстве была создана более новой версией 轻舟 BOT, и эта версия не может её открыть. Ваши данные не изменены. Установите последнюю версию 轻舟 BOT и откройте её снова.';
 
   @override
   String get startupDatabaseUpdateRequiredDowngradeTitle =>
@@ -2102,7 +2102,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      'Установите и откройте последнюю версию Kelivo, затем экспортируйте резервную копию в разделе «Настройки → Резервная копия».';
+      'Установите и откройте последнюю версию 轻舟 BOT, затем экспортируйте резервную копию в разделе «Настройки → Резервная копия».';
 
   @override
   String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
@@ -2163,7 +2163,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String backupPageForwardCompatBody(int backupVersion, int currentVersion) {
-    return 'Эта резервная копия создана более новой версией Kelivo (формат данных $backupVersion; эта версия поддерживает $currentVersion), и в ней не указано, могут ли её читать более старые версии.\n\nВы можете продолжить: всё, что эта версия не распознаёт, будет пропущено, а сам файл резервной копии не изменяется. Но если более новая версия изменила способ хранения существующих данных, часть содержимого может быть импортирована неправильно.\n\nБезопаснее сначала обновить Kelivo.';
+    return 'Эта резервная копия создана более новой версией 轻舟 BOT (формат данных $backupVersion; эта версия поддерживает $currentVersion), и в ней не указано, могут ли её читать более старые версии.\n\nВы можете продолжить: всё, что эта версия не распознаёт, будет пропущено, а сам файл резервной копии не изменяется. Но если более новая версия изменила способ хранения существующих данных, часть содержимого может быть импортирована неправильно.\n\nБезопаснее сначала обновить 轻舟 BOT.';
   }
 
   @override
@@ -2174,7 +2174,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupPageSchemaTooNewMessage =>
-      'Эта резервная копия создана более новой версией Kelivo, и эта версия не может её прочитать. Обновите Kelivo и повторите попытку.';
+      'Эта резервная копия создана более новой версией 轻舟 BOT, и эта версия не может её прочитать. Обновите 轻舟 BOT и повторите попытку.';
 
   @override
   String get backupPageBackupUploaded => 'Резервная копия загружена';
@@ -2322,7 +2322,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupPageImportFromOtherAppsSubtitle =>
-      'Резервные копии новых версий Chatbox и Cherry Studio 2.x, а также ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat и LobeChat. Файл конвертируется локально в браузере в резервную копию Kelivo и не загружается.';
+      'Резервные копии новых версий Chatbox и Cherry Studio 2.x, а также ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat и LobeChat. Файл конвертируется локально в браузере в резервную копию 轻舟 BOT и не загружается.';
 
   @override
   String get backupPageOpenImportToolbox => 'Открыть инструменты';
@@ -2415,19 +2415,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupPageIosSystemBackupNote =>
-      'Локальные данные Kelivo не включаются в резервные копии устройств iCloud. Перед сменой устройства или удалением приложения сохраните резервную копию в iCloud Drive или другую папку вне Kelivo. Файлы в «На моём iPhone > Kelivo» удаляются вместе с приложением.';
+      'Локальные данные 轻舟 BOT не включаются в резервные копии устройств iCloud. Перед сменой устройства или удалением приложения сохраните резервную копию в iCloud Drive или другую папку вне 轻舟 BOT. Файлы в «На моём iPhone > 轻舟 BOT» удаляются вместе с приложением.';
 
   @override
   String get backupPageImportFromCherryStudio => 'Импорт из Cherry Studio';
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return 'Это резервная копия Cherry Studio 2.x (версия формата $version), её нельзя импортировать в приложение напрямую. Конвертируйте её официальными инструментами в резервную копию Kelivo, затем откройте «Импорт файла резервной копии» и выберите «Объединение». Конвертация выполняется локально в браузере, файл не загружается.';
+    return 'Это резервная копия Cherry Studio 2.x (версия формата $version), её нельзя импортировать в приложение напрямую. Конвертируйте её официальными инструментами в резервную копию 轻舟 BOT, затем откройте «Импорт файла резервной копии» и выберите «Объединение». Конвертация выполняется локально в браузере, файл не загружается.';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return 'Это резервная копия новой версии Chatbox (версия формата $version), её нельзя импортировать в приложение напрямую. Конвертируйте её официальными инструментами в резервную копию Kelivo, затем откройте «Импорт файла резервной копии» и выберите «Объединение». Конвертация выполняется локально в браузере, файл не загружается.';
+    return 'Это резервная копия новой версии Chatbox (версия формата $version), её нельзя импортировать в приложение напрямую. Конвертируйте её официальными инструментами в резервную копию 轻舟 BOT, затем откройте «Импорт файла резервной копии» и выберите «Объединение». Конвертация выполняется локально в браузере, файл не загружается.';
   }
 
   @override
@@ -5114,7 +5114,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get providerSponsorLaysoAiDescription =>
-      'Один API-ключ для Claude, GPT, Gemini, DeepSeek, Grok, Codex и других. LAYSO AI полностью совместим с OpenAI API и использует умную маршрутизацию для подключения к Kelivo и другим AI-клиентам. Оплата по мере использования без подписки. Некоторые модели стоят менее 10% официальной цены. Зарегистрируйтесь и получите 1🍪. Когда друг регистрируется по вашей ссылке-приглашению, вы оба получаете по 1🍪, а вы получаете комиссию с каждого его пополнения.';
+      'Один API-ключ для Claude, GPT, Gemini, DeepSeek, Grok, Codex и других. LAYSO AI полностью совместим с OpenAI API и использует умную маршрутизацию для подключения к 轻舟 BOT и другим AI-клиентам. Оплата по мере использования без подписки. Некоторые модели стоят менее 10% официальной цены. Зарегистрируйтесь и получите 1🍪. Когда друг регистрируется по вашей ссылке-приглашению, вы оба получаете по 1🍪, а вы получаете комиссию с каждого его пополнения.';
 
   @override
   String get providerSponsorX6AiDescription =>
@@ -6175,7 +6175,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Вы уже проходили через эту дверь.';
 
   @override
-  String get aboutPageAppName => '魔丸';
+  String get aboutPageAppName => '轻舟 BOT';
 
   @override
   String get aboutPageAppDescription => 'Открытый ИИ-ассистент';
@@ -6233,13 +6233,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get aboutPageJoinQQGroup => 'Вступить в нашу группу QQ';
 
   @override
-  String get aboutPageQQGroupOne => 'Kelivo Группа 1';
+  String get aboutPageQQGroupOne => '轻舟 BOT Группа 1';
 
   @override
-  String get aboutPageQQGroupTwo => 'Kelivo Группа 2';
+  String get aboutPageQQGroupTwo => '轻舟 BOT Группа 2';
 
   @override
-  String get aboutPageQQGroupThree => 'Kelivo Группа 3';
+  String get aboutPageQQGroupThree => '轻舟 BOT Группа 3';
 
   @override
   String get aboutPageJoinDiscord => 'Присоединяйтесь к нам в Discord';
@@ -6640,14 +6640,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get macosDockIconFollowsAppearanceDescription =>
-      'Пока Kelivo запущен, его значок в Dock переключается между светлым и тёмным оформлением вместе с macOS.';
+      'Пока 轻舟 BOT запущен, его значок в Dock переключается между светлым и тёмным оформлением вместе с macOS.';
 
   @override
   String get desktopShowWindowPinButton => 'Показывать кнопку закрепления окна';
 
   @override
   String get desktopShowWindowPinButtonDescription =>
-      'Закрепление сохраняется, пока вы не открепите окно или не выйдете из Kelivo, даже если скроете кнопку.';
+      'Закрепление сохраняется, пока вы не открепите окно или не выйдете из 轻舟 BOT, даже если скроете кнопку.';
 
   @override
   String get desktopPinWindow => 'Держать окно поверх других';
@@ -7480,7 +7480,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get settingsShare => 'Kelivo — открытый ИИ-ассистент';
+  String get settingsShare => '轻舟 BOT — открытый ИИ-ассистент';
 
   @override
   String get searchProviderBingLocalDescription =>
@@ -7711,7 +7711,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Максимум токенов должен быть от 1024 до 32768.';
 
   @override
-  String get searchServiceNameKelivo => 'Kelivo';
+  String get searchServiceNameKelivo => '轻舟 BOT';
 
   @override
   String get searchServicesDialogCountryOptional =>
@@ -8042,7 +8042,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get healthDataSettingsDescription =>
-      'Сигналы HealthKit, доступные текущему ассистенту в повседневном чате. Переключатели определяют, что Kelivo может попытаться прочитать; фактический доступ по-прежнему управляется iOS.';
+      'Сигналы HealthKit, доступные текущему ассистенту в повседневном чате. Переключатели определяют, что 轻舟 BOT может попытаться прочитать; фактический доступ по-прежнему управляется iOS.';
 
   @override
   String healthDataSettingsBadge(int selected, int total) {
@@ -9431,7 +9431,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get legacyMemoryExport => 'Экспорт';
 
   @override
-  String get legacyMemoryExportTitle => 'Экспорт старых воспоминаний Kelivo';
+  String get legacyMemoryExportTitle => 'Экспорт старых воспоминаний 轻舟 BOT';
 
   @override
   String legacyMemoryAssistantHeader(String name) {
@@ -10080,11 +10080,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get migrationIntroSubtitle =>
-      'Kelivo переносит историю чатов в более быструю базу данных SQLite. Обновление выполняется до открытия приложения, чтобы данные оставались согласованными.';
+      '轻舟 BOT переносит историю чатов в более быструю базу данных SQLite. Обновление выполняется до открытия приложения, чтобы данные оставались согласованными.';
 
   @override
   String get migrationBackupNote =>
-      'Перед началом миграции Kelivo экспортирует ZIP-резервную копию с настройками, историей чатов и локальными файлами.';
+      'Перед началом миграции 轻舟 BOT экспортирует ZIP-резервную копию с настройками, историей чатов и локальными файлами.';
 
   @override
   String get migrationPerformanceNote =>
@@ -10126,14 +10126,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get migrationBackingUpSubtitle =>
-      'Экспорт настроек, истории чатов, загруженных файлов, изображений и шрифтов. Не закрывайте Kelivo до завершения.';
+      'Экспорт настроек, истории чатов, загруженных файлов, изображений и шрифтов. Не закрывайте 轻舟 BOT до завершения.';
 
   @override
   String get migrationMigratingTitle => 'Миграция в SQLite';
 
   @override
   String get migrationMigratingSubtitle =>
-      'Чаты и сообщения записываются пакетами, чтобы большие истории не перегружали память. Держите Kelivo на переднем плане до завершения миграции.';
+      'Чаты и сообщения записываются пакетами, чтобы большие истории не перегружали память. Держите 轻舟 BOT на переднем плане до завершения миграции.';
 
   @override
   String migrationBackingUpDetail(String fileName) {
@@ -10196,7 +10196,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get migrationCompleteSubtitle =>
-      'Ваша история чатов теперь хранится в SQLite. Перезапустите Kelivo, чтобы войти в обновлённое приложение.';
+      'Ваша история чатов теперь хранится в SQLite. Перезапустите 轻舟 BOT, чтобы войти в обновлённое приложение.';
 
   @override
   String get migrationConversationCount => 'Чаты';
@@ -10214,7 +10214,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get migrationMissingFilesCount => 'Отсутствующие файлы';
 
   @override
-  String get migrationRestartButton => 'Перезапустить Kelivo';
+  String get migrationRestartButton => 'Перезапустить 轻舟 BOT';
 
   @override
   String get migrationFailedTitle => 'Миграция не удалась';
@@ -10240,7 +10240,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get migrationSkipDialogMessage =>
-      'Kelivo запустится с пустой базой данных чатов. Старая история чатов останется на диске (переименована с суффиксом .retired), но НЕ будет перенесена и не появится в приложении. Если позже понадобится её восстановить, используйте резервную копию ZIP.';
+      '轻舟 BOT запустится с пустой базой данных чатов. Старая история чатов останется на диске (переименована с суффиксом .retired), но НЕ будет перенесена и не появится в приложении. Если позже понадобится её восстановить, используйте резервную копию ZIP.';
 
   @override
   String get migrationSkipDialogCancel => 'Отмена';
@@ -10690,7 +10690,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get localSnapshotEnabledSubtitle =>
-      'Kelivo периодически сохраняет копию своей базы данных на этом устройстве, чтобы данные не хранились только в одном месте.';
+      '轻舟 BOT периодически сохраняет копию своей базы данных на этом устройстве, чтобы данные не хранились только в одном месте.';
 
   @override
   String get localSnapshotIntervalTitle => 'Как часто';
@@ -10811,7 +10811,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get localSnapshotCopiesScopeNote =>
-      'Локальные копии хранятся только на этом устройстве. Они защищают от повреждения данных внутри приложения, но не от потери устройства или удаления Kelivo — для этого используйте резервное копирование через WebDAV или S3.';
+      'Локальные копии хранятся только на этом устройстве. Они защищают от повреждения данных внутри приложения, но не от потери устройства или удаления 轻舟 BOT — для этого используйте резервное копирование через WebDAV или S3.';
 
   @override
   String get localSnapshotOriginAutomatic => 'Автоматически';
@@ -10864,7 +10864,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get localSnapshotPreviewTooNew =>
-      'Обновите Kelivo, чтобы просмотреть эту копию.';
+      'Обновите 轻舟 BOT, чтобы просмотреть эту копию.';
 
   @override
   String get localSnapshotPreviewInvalid => 'Не удалось проверить эту копию.';
@@ -11681,7 +11681,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceEnvRestartBanner =>
-      'Перезапустите Kelivo, чтобы завершить';
+      'Перезапустите 轻舟 BOT, чтобы завершить';
 
   @override
   String get workspaceEnvDetectingMirrors => 'Поиск самых быстрых зеркал…';
@@ -11783,7 +11783,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceEnvRepairRestartBanner =>
-      'Не удалось подтвердить, что исправление песочницы остановилось в пределах отведённого времени. Полностью закройте и снова откройте Kelivo, прежде чем повторять попытку. Существующая песочница сохранена.';
+      'Не удалось подтвердить, что исправление песочницы остановилось в пределах отведённого времени. Полностью закройте и снова откройте 轻舟 BOT, прежде чем повторять попытку. Существующая песочница сохранена.';
 
   @override
   String get workspaceEnvErrorCancelled => 'Установка отменена.';
@@ -11811,7 +11811,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceEnvNativeExplanation =>
-      'На десктопе Kelivo использует системную оболочку вместо песочницы Linux.';
+      'На десктопе 轻舟 BOT использует системную оболочку вместо песочницы Linux.';
 
   @override
   String workspaceEnvNativeShellPath(String path) {
@@ -12751,7 +12751,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceDesktopManagedHint =>
-      'Kelivo создаст и будет управлять папкой для этого проекта.';
+      '轻舟 BOT создаст и будет управлять папкой для этого проекта.';
 
   @override
   String get workspaceDesktopHostHint =>
@@ -13042,7 +13042,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceExternalStorageMessage =>
-      'Чтобы читать и записывать внешние папки в рабочей области и Shell, разрешите Kelivo управлять файлами в настройках Android. На Android 11 и новее включите доступ ко всем файлам. Затем выберите папку на устройстве для монтирования.';
+      'Чтобы читать и записывать внешние папки в рабочей области и Shell, разрешите 轻舟 BOT управлять файлами в настройках Android. На Android 11 и новее включите доступ ко всем файлам. Затем выберите папку на устройстве для монтирования.';
 
   @override
   String get workspaceExternalGrantAccess => 'Предоставить доступ';
@@ -13268,7 +13268,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backgroundSettingsTitle => 'Фоновые задачи';
 
   @override
-  String get backgroundTaskTitle => 'Задача Kelivo';
+  String get backgroundTaskTitle => 'Задача 轻舟 BOT';
 
   @override
   String get backgroundCompleted => 'Генерация завершена';
@@ -13412,7 +13412,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backgroundOverlayIcon => 'Значок плавающего окна';
 
   @override
-  String get backgroundIconDefault => 'Значок Kelivo';
+  String get backgroundIconDefault => 'Значок 轻舟 BOT';
 
   @override
   String get backgroundIconImage => 'Выбрать изображение';
@@ -13635,7 +13635,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupRecoverySnapshotBody =>
-      'Выберите снимок на этом устройстве, чтобы восстановить чаты и настройки, даже если база данных не открывается. Не удаляйте Kelivo: при удалении эти снимки тоже будут удалены.';
+      'Выберите снимок на этом устройстве, чтобы восстановить чаты и настройки, даже если база данных не открывается. Не удаляйте 轻舟 BOT: при удалении эти снимки тоже будут удалены.';
 
   @override
   String get startupRecoverySnapshotEmpty =>
@@ -13647,7 +13647,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String startupRecoverySnapshotConfirm(String when) {
-    return 'Восстановить чаты и настройки из снимка от $when? Изменения, сделанные после этого снимка, не будут включены. Существующие файлы вложений и снимок сохранятся. Kelivo перезапустится для завершения восстановления.';
+    return 'Восстановить чаты и настройки из снимка от $when? Изменения, сделанные после этого снимка, не будут включены. Существующие файлы вложений и снимок сохранятся. 轻舟 BOT перезапустится для завершения восстановления.';
   }
 
   @override
@@ -13657,7 +13657,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupRecoverySnapshotReady =>
-      'Снимок готов. Перезапустите Kelivo, чтобы завершить восстановление.';
+      'Снимок готов. Перезапустите 轻舟 BOT, чтобы завершить восстановление.';
 
   @override
   String get scheduledTasksTitle => 'Запланированные задачи';
@@ -13731,7 +13731,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scheduledTasksReliability =>
-      'Снимите ограничения батареи для Kelivo, чтобы задачи выполнялись надёжнее. Принудительная остановка приложения отменяет будильники до повторного открытия. Пропущенные запуски не выполняются; задачи следуют часовому поясу устройства.';
+      'Снимите ограничения батареи для 轻舟 BOT, чтобы задачи выполнялись надёжнее. Принудительная остановка приложения отменяет будильники до повторного открытия. Пропущенные запуски не выполняются; задачи следуют часовому поясу устройства.';
 
   @override
   String get scheduledTasksExecutionDetail =>
@@ -13920,7 +13920,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scheduledTasksDesktopReliability =>
-      'Задачи выполняются только пока Kelivo запущен, в том числе в свёрнутом виде или в системном трее. Пропущенные моменты времени не выполняются после выхода или сна компьютера. Kelivo не запускается автоматически.';
+      'Задачи выполняются только пока 轻舟 BOT запущен, в том числе в свёрнутом виде или в системном трее. Пропущенные моменты времени не выполняются после выхода или сна компьютера. 轻舟 BOT не запускается автоматически.';
 
   @override
   String get scheduledTasksDesktopExecutionDetail =>
@@ -14321,7 +14321,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scheduledTasksIOSDetail =>
-      'Ограничения фоновой работы iOS не позволяют Kelivo просыпаться в заданное время для запуска модели. Вместо этого содержимое готовится, пока приложение может работать, а система показывает уведомление в запланированное время. Готовится только ближайший запуск. Подготовка может не завершиться после выхода из приложения; откройте Kelivo снова, чтобы подготовить последующие запуски.';
+      'Ограничения фоновой работы iOS не позволяют 轻舟 BOT просыпаться в заданное время для запуска модели. Вместо этого содержимое готовится, пока приложение может работать, а система показывает уведомление в запланированное время. Готовится только ближайший запуск. Подготовка может не завершиться после выхода из приложения; откройте 轻舟 BOT снова, чтобы подготовить последующие запуски.';
 
   @override
   String get scheduledTasksContextPolicy => 'Контекст чата';
@@ -14392,7 +14392,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scheduledTasksReminderBody =>
-      'Срок вашей запланированной задачи наступил. Откройте Kelivo, чтобы продолжить.';
+      'Срок вашей запланированной задачи наступил. Откройте 轻舟 BOT, чтобы продолжить.';
 
   @override
   String get scheduledTasksResultBody =>
@@ -14408,7 +14408,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scheduledTasksAllowPreparationTip =>
-      'Создавать следующий результат до назначенного времени, пока Kelivo может работать. Результат не появляется в чате до наступления срока. Подготовка использует только текст, без инструментов, вложений и пользовательских тел запросов. Это может повлечь расходы на модель.';
+      'Создавать следующий результат до назначенного времени, пока 轻舟 BOT может работать. Результат не появляется в чате до наступления срока. Подготовка использует только текст, без инструментов, вложений и пользовательских тел запросов. Это может повлечь расходы на модель.';
 
   @override
   String get scheduledTasksContextPolicyTip =>
@@ -14416,7 +14416,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scheduledTasksPreparationWindowTip =>
-      'За сколько времени до запланированного момента может начаться подготовка, максимум 24 часа. Например, открыв Kelivo в полдень, можно подготовить напоминание на следующее утро. Больший интервал даёт больше возможностей для подготовки, но результат может быть менее актуальным. Это не меняет время задачи и не гарантирует фоновое выполнение. «Подготовить сейчас» обходит этот период автоматического ожидания и все лимиты попыток.';
+      'За сколько времени до запланированного момента может начаться подготовка, максимум 24 часа. Например, открыв 轻舟 BOT в полдень, можно подготовить напоминание на следующее утро. Больший интервал даёт больше возможностей для подготовки, но результат может быть менее актуальным. Это не меняет время задачи и не гарантирует фоновое выполнение. «Подготовить сейчас» обходит этот период автоматического ожидания и все лимиты попыток.';
 
   @override
   String get scheduledTasksPreparationAttemptsTip =>
@@ -14428,7 +14428,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scheduledTasksUnavailableTip =>
-      'Если подготовленный результат недоступен и задача не может выполниться в срок, отправить напоминание или пропустить это наступление. Напоминание не содержит сгенерированного ответа и требует включённых уведомлений. Если Kelivo открыт в момент наступления срока, задача может выполниться тогда.';
+      'Если подготовленный результат недоступен и задача не может выполниться в срок, отправить напоминание или пропустить это наступление. Напоминание не содержит сгенерированного ответа и требует включённых уведомлений. Если 轻舟 BOT открыт в момент наступления срока, задача может выполниться тогда.';
 
   @override
   String get scheduledTasksNotifyTip =>
@@ -14636,7 +14636,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get phoneControlAssistantHint =>
-      'Требуются оба разрешения: включите Kelivo phone control в системных настройках Специальных возможностей, затем включите «Управление телефоном» в разделе «Локальные инструменты» вашего ассистента (также доступно в меню инструментов чата). Каждый ассистент настраивается отдельно. Держите телефон разблокированным во время выполнения задачи.';
+      'Требуются оба разрешения: включите 轻舟 BOT phone control в системных настройках Специальных возможностей, затем включите «Управление телефоном» в разделе «Локальные инструменты» вашего ассистента (также доступно в меню инструментов чата). Каждый ассистент настраивается отдельно. Держите телефон разблокированным во время выполнения задачи.';
 
   @override
   String get phoneControlRestrictedTitle =>
@@ -14644,7 +14644,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get phoneControlRestrictedHint =>
-      'Для некоторых загруженных APK Android сначала требует «Разрешить ограниченные настройки» в меню информации о приложении. Нажмите, чтобы открыть информацию о приложении Kelivo, затем вернитесь в настройки Специальных возможностей.';
+      'Для некоторых загруженных APK Android сначала требует «Разрешить ограниченные настройки» в меню информации о приложении. Нажмите, чтобы открыть информацию о приложении 轻舟 BOT, затем вернитесь в настройки Специальных возможностей.';
 
   @override
   String get phoneControlEnableAssistant =>
@@ -14865,7 +14865,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recoveryMissingDataBody =>
-      'Kelivo не удалось найти текущую базу данных чатов. Загрузка приостановлена, пустая база данных не создавалась. Ниже мы поищем предыдущие копии; существующие файлы будут сохранены.';
+      '轻舟 BOT не удалось найти текущую базу данных чатов. Загрузка приостановлена, пустая база данных не создавалась. Ниже мы поищем предыдущие копии; существующие файлы будут сохранены.';
 
   @override
   String get recoveryEmptyDataTitle => 'Текущая история чатов пуста';
@@ -14909,7 +14909,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recoveryStorageFailureBody =>
-      'Не удалось завершить обновление данных. Исходные данные сохранены. Попробуйте снова открыть Kelivo или выберите локальную копию ниже для восстановления.';
+      'Не удалось завершить обновление данных. Исходные данные сохранены. Попробуйте снова открыть 轻舟 BOT или выберите локальную копию ниже для восстановления.';
 
   @override
   String get recoveryProtectingTitle => 'Защита базы данных чатов';
@@ -14935,7 +14935,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recoveryStorageInsufficientSpaceBody =>
-      'Недостаточно места в хранилище, чтобы безопасно подготовить данные. Освободите место в системных настройках, затем снова откройте Kelivo или перепроверьте копии ниже. Не удаляйте Kelivo и оставьте его данные и локальные копии на месте.';
+      'Недостаточно места в хранилище, чтобы безопасно подготовить данные. Освободите место в системных настройках, затем снова откройте 轻舟 BOT или перепроверьте копии ниже. Не удаляйте 轻舟 BOT и оставьте его данные и локальные копии на месте.';
 
   @override
   String get migrationFreshStartTitle => 'Новый старт готов';
@@ -15022,7 +15022,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupEncryptionUnsupported =>
-      'Для этой зашифрованной резервной копии требуется более новая версия Kelivo.';
+      'Для этой зашифрованной резервной копии требуется более новая версия 轻舟 BOT.';
 
   @override
   String get backupProgressEncrypting => 'Шифрование резервной копии';
@@ -15191,7 +15191,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get browserRestoreTabsDescription =>
-      'Снова открывать ваши вкладки при запуске Kelivo.';
+      'Снова открывать ваши вкладки при запуске 轻舟 BOT.';
 
   @override
   String get browserSaveHistory => 'Сохранять историю';
@@ -17004,7 +17004,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get toolPermissionRequestApprovalDesc =>
-      'Kelivo будет запрашивать разрешение перед доступом к файлам вне рабочей области, выполнением команд рабочего стола или использованием других инструментов, требующих одобрения.';
+      '轻舟 BOT будет запрашивать разрешение перед доступом к файлам вне рабочей области, выполнением команд рабочего стола или использованием других инструментов, требующих одобрения.';
 
   @override
   String get contextLimitedInputHint =>
@@ -17065,7 +17065,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dataDirectoryMoving =>
-      'Перемещение и проверка данных… Пожалуйста, не закрывайте Kelivo.';
+      'Перемещение и проверка данных… Пожалуйста, не закрывайте 轻舟 BOT.';
 
   @override
   String get dataDirectoryStartupFailed => 'Не удалось открыть каталог данных';
@@ -17111,7 +17111,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dataDirectoryGenericError =>
-      'Не удалось завершить операцию. Проверьте свободное место на диске, права доступа к папке и наличие других запущенных процессов Kelivo, затем повторите попытку. Существующие данные сохранены.';
+      'Не удалось завершить операцию. Проверьте свободное место на диске, права доступа к папке и наличие других запущенных процессов 轻舟 BOT, затем повторите попытку. Существующие данные сохранены.';
 
   @override
   String get dataDirectoryCancelHint =>
@@ -17359,7 +17359,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recoveryGuideBody =>
-      'Kelivo приостановил загрузку данных. Мы поищем локальные копии, чтобы вы могли выбрать, что восстановить. Существующие файлы будут сохранены.';
+      '轻舟 BOT приостановил загрузку данных. Мы поищем локальные копии, чтобы вы могли выбрать, что восстановить. Существующие файлы будут сохранены.';
 
   @override
   String get recoverySpaceTitle => 'Требуется свободное место';
@@ -17380,7 +17380,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recoveryRestoreRetryBody =>
-      'Восстановление не завершено. Выбранная копия сохранена. Проверьте локальные копии снова или перезапустите Kelivo, чтобы продолжить.';
+      'Восстановление не завершено. Выбранная копия сохранена. Проверьте локальные копии снова или перезапустите 轻舟 BOT, чтобы продолжить.';
 
   @override
   String recoverySpaceAmount(String required, String available) {
@@ -17389,7 +17389,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recoveryCopiesNeedUpdate =>
-      'Некоторые копии созданы более новой версией Kelivo. Обновите Kelivo перед их восстановлением. Эти копии сохранены.';
+      'Некоторые копии созданы более новой версией 轻舟 BOT. Обновите 轻舟 BOT перед их восстановлением. Эти копии сохранены.';
 
   @override
   String get imageContextAllowRecall =>
@@ -18122,22 +18122,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String requestBudgetSingleError(int index, String actual, String limit) {
-    return 'Локальная проверка Kelivo: изображение $index после кодирования занимает $actual, что превышает лимит одного изображения $limit.';
+    return 'Локальная проверка 轻舟 BOT: изображение $index после кодирования занимает $actual, что превышает лимит одного изображения $limit.';
   }
 
   @override
   String requestBudgetTotalError(String actual, String limit) {
-    return 'Локальная проверка Kelivo: изображения после кодирования в сумме занимают $actual, что превышает лимит изображений $limit.';
+    return 'Локальная проверка 轻舟 BOT: изображения после кодирования в сумме занимают $actual, что превышает лимит изображений $limit.';
   }
 
   @override
   String requestBudgetCountError(String actual, int limit) {
-    return 'Локальная проверка Kelivo: запрос содержит изображений ($actual), что превышает лимит $limit.';
+    return 'Локальная проверка 轻舟 BOT: запрос содержит изображений ($actual), что превышает лимит $limit.';
   }
 
   @override
   String requestBudgetBodyError(String actual, String limit) {
-    return 'Локальная проверка Kelivo: полное тело запроса занимает $actual, что превышает лимит запроса $limit.';
+    return 'Локальная проверка 轻舟 BOT: полное тело запроса занимает $actual, что превышает лимит запроса $limit.';
   }
 
   @override
@@ -18734,14 +18734,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get desktopAutostartDescription =>
-      'Запускать Kelivo при входе в систему на этом компьютере.';
+      'Запускать 轻舟 BOT при входе в систему на этом компьютере.';
 
   @override
   String get desktopAutostartHiddenTitle => 'Скрывать в трей при автозапуске';
 
   @override
   String get desktopAutostartHiddenDescription =>
-      'Требуется автозапуск и значок в трее. При ручном запуске Kelivo окно всё равно отображается.';
+      'Требуется автозапуск и значок в трее. При ручном запуске 轻舟 BOT окно всё равно отображается.';
 
   @override
   String get desktopAutostartUnsupported =>
@@ -18749,7 +18749,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get desktopAutostartError =>
-      'Не удалось применить настройку автозапуска. Проверьте Kelivo в настройках автозагрузки или элементов входа системы и повторите попытку.';
+      'Не удалось применить настройку автозапуска. Проверьте 轻舟 BOT в настройках автозагрузки или элементов входа системы и повторите попытку.';
 
   @override
   String get compressionOutputBudget => 'Общий лимит вывода (токены)';
@@ -18927,7 +18927,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storageAttachmentCopiesPending =>
-      'Вложения удалены. Kelivo повторит попытку очистки их копий в чатах.';
+      'Вложения удалены. 轻舟 BOT повторит попытку очистки их копий в чатах.';
 
   @override
   String get storageAttachmentImageFrozen =>
@@ -19245,7 +19245,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupAutoEnableHint =>
-      'Когда наступает запланированное время, Kelivo создаёт резервную копию, пока приложение на переднем плане. Если приложение закрыто или остановлено, резервное копирование не продолжается и не возобновляется; при следующем открытии приложения выполняется одна полная резервная копия, если срок всё ещё наступил.';
+      'Когда наступает запланированное время, 轻舟 BOT создаёт резервную копию, пока приложение на переднем плане. Если приложение закрыто или остановлено, резервное копирование не продолжается и не возобновляется; при следующем открытии приложения выполняется одна полная резервная копия, если срок всё ещё наступил.';
 
   @override
   String get backupAutoDestinationTitle =>
@@ -19298,11 +19298,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupAutoLocalDirUnavailable =>
-      'Не удаётся записать в выбранную папку. Проверьте, доступна ли она, или выберите другую. Kelivo не изменит сохранённое расположение самостоятельно.';
+      'Не удаётся записать в выбранную папку. Проверьте, доступна ли она, или выберите другую. 轻舟 BOT не изменит сохранённое расположение самостоятельно.';
 
   @override
   String get backupAutoLocalDirPermission =>
-      'У вас нет разрешения на запись в выбранную папку. Выберите папку снова. Kelivo не изменит сохранённое расположение самостоятельно.';
+      'У вас нет разрешения на запись в выбранную папку. Выберите папку снова. 轻舟 BOT не изменит сохранённое расположение самостоятельно.';
 
   @override
   String get backupAutoLocalDirFull =>
@@ -19310,7 +19310,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupAutoLocalBookmarkLost =>
-      'Kelivo не может получить доступ к выбранной папке. Выберите её снова. Сохранённое расположение не будет изменено автоматически.';
+      '轻舟 BOT не может получить доступ к выбранной папке. Выберите её снова. Сохранённое расположение не будет изменено автоматически.';
 
   @override
   String get backupAutoNextTitle =>
@@ -19336,7 +19336,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupAutoKeychainUnavailable =>
-      'Kelivo не может получить доступ к системной связке ключей для пароля резервной копии. Вы по-прежнему можете создать резервную копию вручную.';
+      '轻舟 BOT не может получить доступ к системной связке ключей для пароля резервной копии. Вы по-прежнему можете создать резервную копию вручную.';
 
   @override
   String get backupAutoSucceeded =>
@@ -19380,7 +19380,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupEncryptionAlgorithmHint =>
-      'По умолчанию используется AES-256-GCM. ChaCha20-Poly1305 может ускорить создание больших резервных копий. Для их восстановления нужна версия Kelivo, поддерживающая ChaCha20-Poly1305.';
+      'По умолчанию используется AES-256-GCM. ChaCha20-Poly1305 может ускорить создание больших резервных копий. Для их восстановления нужна версия 轻舟 BOT, поддерживающая ChaCha20-Poly1305.';
 
   @override
   String get backupEncryptionChangePassword =>
@@ -19388,14 +19388,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupMacKeychainNeedsUnlock =>
-      'macOS не удалось разблокировать связку ключей «login». Откройте «Связка ключей» (Keychain Access), разблокируйте «login», затем повторите попытку в Kelivo.';
+      'macOS не удалось разблокировать связку ключей «login». Откройте «Связка ключей» (Keychain Access), разблокируйте «login», затем повторите попытку в 轻舟 BOT.';
 
   @override
   String get backupMacOpenKeychainAccess => 'Открыть «Связку ключей»';
 
   @override
   String get backupMacKeychainAccessDenied =>
-      'macOS запретила доступ к паролю резервной копии. Если появится системный запрос, разрешите Kelivo доступ к нему. Также можно проверить связку ключей по умолчанию и разрешения элемента пароля в «Связке ключей».';
+      'macOS запретила доступ к паролю резервной копии. Если появится системный запрос, разрешите 轻舟 BOT доступ к нему. Также можно проверить связку ключей по умолчанию и разрешения элемента пароля в «Связке ключей».';
 
   @override
   String get worldBookGroupActions => 'Действия с группой';
@@ -20114,11 +20114,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get creationModelKnown =>
-      'Значения по умолчанию взяты из встроенных данных о моделях Kelivo. Изменения применяются только к этой модели.';
+      'Значения по умолчанию взяты из встроенных данных о моделях 轻舟 BOT. Изменения применяются только к этой модели.';
 
   @override
   String get creationModelUnknown =>
-      'Kelivo заполнил общие параметры. Их можно настроить по документации вашего провайдера.';
+      '轻舟 BOT заполнил общие параметры. Их можно настроить по документации вашего провайдера.';
 
   @override
   String get creationMaxPerRequest => 'Максимум за запрос';
@@ -20143,7 +20143,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get creationGeminiCountHelp =>
-      'Gemini может вернуть несколько изображений сразу. Kelivo сохраняет их все и прекращает отправлять запросы, как только достигает выбранного общего количества.';
+      'Gemini может вернуть несколько изображений сразу. 轻舟 BOT сохраняет их все и прекращает отправлять запросы, как только достигает выбранного общего количества.';
 
   @override
   String get creationReferenceLimit => 'Референсные изображения';
@@ -21075,7 +21075,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateStoreHint => 'Обновите в App Store';
 
   @override
-  String get appUpdateReleaseHint => 'Обновите с сайта Kelivo';
+  String get appUpdateReleaseHint => 'Обновите с сайта 轻舟 BOT';
 
   @override
   String appUpdateDownloading(String version) {
@@ -21164,14 +21164,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateResumeDownload => 'Продолжить загрузку';
 
   @override
-  String get appUpdateReleaseLink => 'Скачать с сайта Kelivo';
+  String get appUpdateReleaseLink => 'Скачать с сайта 轻舟 BOT';
 
   @override
   String get appUpdateManual => 'Автоматическая установка недоступна';
 
   @override
   String get appUpdateManualMac =>
-      'Откройте загруженный образ диска и перетащите Kelivo в папку «Программы».';
+      'Откройте загруженный образ диска и перетащите 轻舟 BOT в папку «Программы».';
 
   @override
   String get appUpdateManualDesktop =>
@@ -21186,18 +21186,18 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get appUpdateReopen => 'Kelivo перезапустится автоматически';
+  String get appUpdateReopen => '轻舟 BOT перезапустится автоматически';
 
   @override
   String get appUpdateAndroidHint =>
-      'Если появится запрос, выберите «Установщик пакетов». Во время установки Kelivo закроется. После установки нажмите «Открыть», чтобы вернуться в чат.';
+      'Если появится запрос, выберите «Установщик пакетов». Во время установки 轻舟 BOT закроется. После установки нажмите «Открыть», чтобы вернуться в чат.';
 
   @override
-  String get appUpdatePermission => 'Разрешите Kelivo устанавливать обновления';
+  String get appUpdatePermission => 'Разрешите 轻舟 BOT устанавливать обновления';
 
   @override
   String get appUpdatePermissionHint =>
-      'Android требует разрешение «Установка неизвестных приложений», чтобы Kelivo мог устанавливать собственные обновления.';
+      'Android требует разрешение «Установка неизвестных приложений», чтобы 轻舟 BOT мог устанавливать собственные обновления.';
 
   @override
   String get appUpdatePermissionOpen => 'Открыть настройки';
@@ -21220,7 +21220,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdateBusyHint =>
-      'Перезапуск сейчас прервёт ответы. Kelivo может дождаться их завершения, а затем перезапуститься и обновиться.';
+      'Перезапуск сейчас прервёт ответы. 轻舟 BOT может дождаться их завершения, а затем перезапуститься и обновиться.';
 
   @override
   String get appUpdateRestartNow => 'Всё равно перезапустить';
@@ -21244,11 +21244,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String appUpdateNotes(String version) {
-    return 'Что нового в Kelivo $version';
+    return 'Что нового в 轻舟 BOT $version';
   }
 
   @override
-  String get appUpdateAllNotes => 'Полный релиз на GitHub';
+  String get appUpdateAllNotes => 'View all on official website';
 
   @override
   String get appUpdateDone => 'Понятно';
@@ -21274,7 +21274,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdateManualLinux =>
-      'Откройте папку и переместите новый AppImage в доступное для записи место, где вы храните Kelivo. Запустите его оттуда.';
+      'Откройте папку и переместите новый AppImage в доступное для записи место, где вы храните 轻舟 BOT. Запустите его оттуда.';
 
   @override
   String get appUpdateOpenFolder => 'Открыть папку';
@@ -21740,7 +21740,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appControlSubtitle =>
-      'Разрешить ассистенту просматривать и изменять настройки Kelivo и узнавать о возможностях приложения.';
+      'Разрешить ассистенту просматривать и изменять настройки 轻舟 BOT и узнавать о возможностях приложения.';
 
   @override
   String get appControlEnableAction => 'Включить';
@@ -21750,7 +21750,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String appControlEnableIntro(String name) {
-    return '$name сможет просматривать и изменять настройки Kelivo.';
+    return '$name сможет просматривать и изменять настройки 轻舟 BOT.';
   }
 
   @override

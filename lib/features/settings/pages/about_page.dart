@@ -451,7 +451,7 @@ class _AboutPageState extends State<AboutPage> {
                             behavior: HitTestBehavior.opaque,
                             onTap: _onAppNameTap,
                             child: Text(
-                              '魔丸',
+                              '轻舟 BOT',
                               key: const ValueKey('about-page-app-name'),
                               style: TextStyle(
                                 fontSize: 16,
@@ -496,10 +496,7 @@ class _AboutPageState extends State<AboutPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: SelectableText(
-              '魔丸基于 Kelivo 开源项目修改。\n'
-              '原作者：Chevey339\n'
-              '原项目：https://github.com/Chevey339/kelivo\n'
-              '本项目遵循 GNU Affero General Public License v3.0。',
+              '轻舟 BOT · 智能 AI 助手\n官网：https://token.duxinapi.cn',
               style: TextStyle(fontSize: 12, height: 1.45),
             ),
           ),
@@ -534,21 +531,7 @@ class _AboutPageState extends State<AboutPage> {
                 context,
                 icon: Lucide.Earth,
                 label: l10n.aboutPageWebsite,
-                onTap: () async {
-                  final uri = Uri.parse('https://kelivo.psycheas.top/');
-                  if (!await launchUrl(uri, mode: LaunchMode.platformDefault)) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
-                  }
-                },
-              ),
-              _iosDivider(context),
-              _iosNavRow(
-                context,
-                icon: Lucide.FileText,
-                label: l10n.aboutPageLicense,
-                onTap: () => _openUrl(
-                  'https://github.com/Chevey339/kelivo/blob/master/LICENSE',
-                ),
+                onTap: () => _openUrl('https://token.duxinapi.cn/'),
               ),
               _iosDivider(context),
               _iosNavRowSvgLeading(
@@ -556,13 +539,6 @@ class _AboutPageState extends State<AboutPage> {
                 svgAsset: 'assets/icons/tencent-qq.svg',
                 label: l10n.aboutPageJoinQQGroup,
                 onTap: () => showQQGroupJoinSheet(context: context),
-              ),
-              _iosDivider(context),
-              _iosNavRowSvgLeading(
-                context,
-                svgAsset: 'assets/icons/discord.svg',
-                label: l10n.aboutPageJoinDiscord,
-                onTap: () => _openUrl('https://discord.gg/Tb8DyvvV5T'),
               ),
             ],
           ),

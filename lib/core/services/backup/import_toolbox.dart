@@ -7,7 +7,7 @@ import 'dart:typed_data';
 import 'package:archive/archive_io.dart';
 import 'package:path/path.dart' as p;
 
-const importToolboxUrl = 'https://kelivo.psycheas.top/tools/import';
+const importToolboxUrl = 'https://token.duxinapi.cn/';
 const importToolboxSources = {
   'chatgpt',
   'claude',

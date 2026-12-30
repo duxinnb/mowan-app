@@ -104,9 +104,9 @@ class NotificationService {
       ),
       iOS: darwin,
       macOS: darwin,
-      linux: LinuxInitializationSettings(defaultActionName: '魔丸'),
+      linux: LinuxInitializationSettings(defaultActionName: '轻舟 BOT'),
       windows: WindowsInitializationSettings(
-        appName: '魔丸',
+        appName: '轻舟 BOT',
         appUserModelId: 'com.psyche.kelivo',
         guid: '12bca841-3421-4e09-8e47-1ed7f2c23911',
       ),
@@ -211,7 +211,7 @@ class NotificationService {
           enableVibration: true,
           category: AndroidNotificationCategory.message,
           visibility: NotificationVisibility.public,
-          ticker: '魔丸',
+          ticker: '轻舟 BOT',
           styleInformation: BigTextStyleInformation(
             body ?? 'Assistant reply has been generated',
           ),

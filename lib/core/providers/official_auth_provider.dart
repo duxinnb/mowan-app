@@ -170,7 +170,7 @@ class OfficialAuthProvider extends ChangeNotifier {
           await service.acceptSafetyCommit(t);
         }
         final suffix = Random.secure().nextInt(0xFFFF).toRadixString(16).padLeft(4, '0');
-        key = await service.createApiKey(t, '魔丸App-$suffix');
+        key = await service.createApiKey(t, '轻舟BOT-$suffix');
         _boundApiKey = key;
         await _secureStorage.write(key: _boundApiKeyStorageKey, value: key);
       } catch (e) {

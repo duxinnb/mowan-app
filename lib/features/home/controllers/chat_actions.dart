@@ -759,7 +759,7 @@ class ChatActions {
       scheduledNotify: scheduledNotify,
       scheduledPreview: scheduledPreview,
       conversationId: parentId ?? conversationId,
-      title: conversation?.title ?? 'Kelivo',
+      title: conversation?.title ?? '轻舟 BOT',
       cancel: () async {
         if (!_activeAssistantMessages.isActive(message)) return;
         if (runId != null &&

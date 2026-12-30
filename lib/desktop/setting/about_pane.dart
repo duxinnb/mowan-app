@@ -205,27 +205,13 @@ class _DesktopAboutPaneState extends State<DesktopAboutPane> {
                   _DeskNavRow(
                     icon: lucide.Lucide.Earth,
                     label: l10n.aboutPageWebsite,
-                    onTap: () => _openUrl('https://kelivo.psycheas.top/'),
-                  ),
-                  const _DeskRowDivider(),
-                  _DeskNavRow(
-                    icon: lucide.Lucide.FileText,
-                    label: l10n.aboutPageLicense,
-                    onTap: () => _openUrl(
-                      'https://github.com/Chevey339/kelivo/blob/master/LICENSE',
-                    ),
+                    onTap: () => _openUrl('https://token.duxinapi.cn/'),
                   ),
                   const _DeskRowDivider(),
                   _DeskNavRowSvg(
                     svgAsset: 'assets/icons/tencent-qq.svg',
                     label: l10n.aboutPageJoinQQGroup,
                     onTap: () => showQQGroupJoinSheet(context: context),
-                  ),
-                  const _DeskRowDivider(),
-                  _DeskNavRowSvg(
-                    svgAsset: 'assets/icons/discord.svg',
-                    label: l10n.aboutPageJoinDiscord,
-                    onTap: () => _openUrl('https://discord.gg/Tb8DyvvV5T'),
                   ),
                 ],
               ),

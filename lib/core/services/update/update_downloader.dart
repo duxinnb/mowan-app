@@ -45,7 +45,9 @@ class UpdateDownloader {
       await for (final entry in dir.list(followLinks: false)) {
         if (entry is! File) continue;
         final name = p.basename(entry.path);
-        if (!(name.startsWith('Kelivo_') || name.startsWith('Kelivo-'))) {
+        if (!(name.startsWith('Kelivo_') ||
+            name.startsWith('Kelivo-') ||
+            name.startsWith('mowan_'))) {
           continue;
         }
         if (keepPath != null &&
