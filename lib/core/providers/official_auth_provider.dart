@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -160,31 +159,35 @@ class OfficialAuthProvider extends ChangeNotifier {
     final t = _token;
     if (t == null || t.isEmpty) return null;
 
-    var key = forceNew ? null : _boundApiKey;
-    if (key == null || key.isEmpty) {
-      try {
-        final p = _profile ?? await service.fetchProfile(t);
-        _profile = p;
-        if (p.safetyCommitEnabled &&
-            (p.safetyCommitAt == null || p.safetyCommitAt!.isEmpty)) {
-          await service.acceptSafetyCommit(t);
-        }
-        final suffix = Random.secure().nextInt(0xFFFF).toRadixString(16).padLeft(4, '0');
-        key = await service.createApiKey(t, '轻舟BOT-$suffix');
-        _boundApiKey = key;
-        await _secureStorage.write(key: _boundApiKeyStorageKey, value: key);
-      } catch (e) {
-        _lastError = e.toString();
-        notifyListeners();
-        return null;
+    // Directly use the logged-in account JWT (with X-XLH-Playground: 1 header
+    // injected in providerDefaultHeaders) instead of creating an API key in
+    // the user's web console.
+    try {
+      final p = _profile ?? await service.fetchProfile(t);
+      _profile = p;
+      if (p.safetyCommitEnabled &&
+          (p.safetyCommitAt == null || p.safetyCommitAt!.isEmpty)) {
+        await service.acceptSafetyCommit(t);
       }
+    } catch (e) {
+      _lastError = e.toString();
+      notifyListeners();
+      return null;
     }
+
+    final previousBound = _boundApiKey;
+    _boundApiKey = t;
+    await _secureStorage.write(key: _boundApiKeyStorageKey, value: t);
 
     final existing = settings.getProviderConfig(
       officialProviderKey,
       defaultName: officialProviderKey,
     );
-    if (forceNew || existing.apiKey.trim().isEmpty || existing.apiKey == _boundApiKey) {
+    final existingKey = existing.apiKey.trim();
+    if (forceNew ||
+        existingKey.isEmpty ||
+        existingKey == previousBound ||
+        existingKey == t) {
       await settings.setProviderConfig(
         officialProviderKey,
         existing.copyWith(
@@ -192,13 +195,13 @@ class OfficialAuthProvider extends ChangeNotifier {
           baseUrl: existing.baseUrl.trim().isEmpty
               ? officialProviderBaseUrl
               : existing.baseUrl,
-          apiKey: key,
+          apiKey: t,
         ),
       );
     }
-    await syncOfficialModels(settings, apiKeyOverride: key);
+    await syncOfficialModels(settings, apiKeyOverride: t);
     notifyListeners();
-    return key;
+    return t;
   }
 
   Future<int> syncOfficialModels(

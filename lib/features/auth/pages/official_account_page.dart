@@ -490,7 +490,7 @@ class _OfficialAccountPageState extends State<OfficialAccountPage> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('退出官方账号'),
-        content: const Text('退出后将清除自动绑定的轻舟API密钥，不会影响你本地的头像、用户名和聊天记录。'),
+        content: const Text('退出后将断开官方账号直连状态，不会影响你本地的头像、用户名和聊天记录。'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -900,11 +900,11 @@ class _OfficialAccountPageState extends State<OfficialAccountPage> {
             children: [
               ListTile(
                 leading: const Icon(LucideIcons.keyRound, size: 20),
-                title: const Text('轻舟API 密钥与模型', style: TextStyle(fontSize: 14)),
+                title: const Text('轻舟API 账号直连与模型', style: TextStyle(fontSize: 14)),
                 subtitle: Text(
                   auth.boundApiKey != null && auth.boundApiKey!.isNotEmpty
-                      ? '已自动接入轻舟API（点击可刷新最新模型列表）'
-                      : '尚未绑定，点击自动创建密钥并拉取模型',
+                      ? '已直连官方账号额度，无需创建密钥（点击可刷新最新模型）'
+                      : '尚未连接，点击直连官方账号并拉取模型',
                   style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                 ),
                 trailing: TextButton(
@@ -912,8 +912,7 @@ class _OfficialAccountPageState extends State<OfficialAccountPage> {
                     final settings = context.read<SettingsProvider>();
                     final key = await auth.ensureBoundApiKey(
                       settings,
-                      forceNew: auth.boundApiKey == null ||
-                          auth.boundApiKey!.isEmpty,
+                      forceNew: true,
                     );
                     if (!context.mounted) return;
                     final count = auth.lastSyncedModelCount;
@@ -921,8 +920,8 @@ class _OfficialAccountPageState extends State<OfficialAccountPage> {
                       context,
                       message: key != null
                           ? (count > 0
-                                ? '已同步轻舟API密钥并拉取 $count 个模型'
-                                : '已同步密钥到「轻舟API」')
+                                ? '已直连官方账号并拉取 $count 个模型'
+                                : '已直连官方账号到「轻舟API」')
                           : (auth.lastError ?? '同步失败'),
                       type: key != null
                           ? NotificationType.success

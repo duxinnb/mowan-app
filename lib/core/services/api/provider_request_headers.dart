@@ -102,7 +102,17 @@ bool isOpenRouterProvider(ProviderConfig config) {
   return host.contains('openrouter.ai');
 }
 
+bool isQingzhouOfficialJwt(ProviderConfig config) {
+  final host = Uri.tryParse(config.baseUrl)?.host.toLowerCase() ?? '';
+  if (host != 'token.duxinapi.cn') return false;
+  final key = config.apiKey.trim();
+  return key.isNotEmpty && !key.startsWith('sk-') && !key.startsWith('xlh-');
+}
+
 Map<String, String> providerDefaultHeaders(ProviderConfig config) {
+  if (isQingzhouOfficialJwt(config)) {
+    return const <String, String>{'X-XLH-Playground': '1'};
+  }
   if (!isOpenRouterProvider(config)) return const <String, String>{};
   return const <String, String>{
     'HTTP-Referer': _openRouterAppReferer,
