@@ -20,6 +20,7 @@ import '../../../core/models/chat_input_data.dart';
 import '../../../core/models/chat_message.dart';
 import '../../../core/models/message_part.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_branch_tree.dart';
 import '../../../core/models/model_spec.dart';
 import '../../../core/models/reasoning_request.dart';
 import '../../../core/models/skills_binding.dart';
@@ -337,6 +338,9 @@ class MessageGenerationService {
     final selectedMessages = messageBuilderService.collapseVersions(
       messages,
       versionSelections,
+      branchParents: ConversationBranchTree.fromExtras(
+        promptConversation?.extras,
+      ),
     );
     await messageBuilderService.injectWorldBookPrompts(
       apiMessages,
@@ -1429,31 +1433,37 @@ class MessageGenerationService {
       }
       if (userFirst < 0) userFirst = idx;
 
-      int aid = -1;
-      for (int i = userFirst + 1; i < messages.length; i++) {
-        final candidateGroupId = messages[i].groupId ?? messages[i].id;
-        if (candidateGroupId == userGroupId) continue;
-        if (messages[i].role == 'assistant') {
-          aid = i;
-        }
-        break;
-      }
-
-      if (aid >= 0) {
-        lastKeep = aid;
-        targetGroupId = messages[aid].groupId ?? messages[aid].id;
-        int maxVer = -1;
-        for (final m in messages) {
-          final gid = (m.groupId ?? m.id);
-          if (gid == targetGroupId) {
-            if (m.version > maxVer) maxVer = m.version;
-          }
-        }
-        nextVersion = maxVer + 1;
-      } else {
+      if (assistantAsNewReply) {
         lastKeep = userFirst;
         targetGroupId = null;
         nextVersion = 0;
+      } else {
+        int aid = -1;
+        for (int i = userFirst + 1; i < messages.length; i++) {
+          final candidateGroupId = messages[i].groupId ?? messages[i].id;
+          if (candidateGroupId == userGroupId) continue;
+          if (messages[i].role == 'assistant') {
+            aid = i;
+          }
+          break;
+        }
+
+        if (aid >= 0) {
+          lastKeep = aid;
+          targetGroupId = messages[aid].groupId ?? messages[aid].id;
+          int maxVer = -1;
+          for (final m in messages) {
+            final gid = (m.groupId ?? m.id);
+            if (gid == targetGroupId) {
+              if (m.version > maxVer) maxVer = m.version;
+            }
+          }
+          nextVersion = maxVer + 1;
+        } else {
+          lastKeep = userFirst;
+          targetGroupId = null;
+          nextVersion = 0;
+        }
       }
     }
 

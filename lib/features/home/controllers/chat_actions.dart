@@ -44,6 +44,7 @@ import '../../../utils/app_directories.dart';
 import '../../../utils/utf16_safe_cut.dart';
 import '../../../utils/sandbox_path_resolver.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_branch_tree.dart';
 import '../../../core/providers/assistant_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/models/reasoning_request.dart';
@@ -1677,6 +1678,10 @@ class ChatActions {
           !subagents.hasPendingReport(conversation.id, report)) {
         return ChatActionResult.error('subagent_report_cancelled');
       }
+      final activeParentLeafId =
+          chatController.currentConversation?.id == conversation.id
+          ? chatController.collapsedMessages.lastOrNull?.id
+          : null;
       final begin = await messageGenerationService.beginSendGeneration(
         conversationId: conversation.id,
         input: input,
@@ -1688,6 +1693,26 @@ class ChatActions {
       assistantMessage = begin.assistantMessage;
       generationRunId = begin.runId;
       _registerGenerationRun(assistantMessage.id, generationRunId);
+
+      // Record branch parent pointers for new messages so follow-ups stay
+      // attached to whichever branch is currently active.
+      final latestConv = chatService.getConversation(conversation.id);
+      final parents = Map<String, String>.from(
+        ConversationBranchTree.fromExtras(latestConv?.extras),
+      );
+      if (activeParentLeafId != null && activeParentLeafId.isNotEmpty) {
+        parents[userMessage.groupId ?? userMessage.id] = activeParentLeafId;
+      }
+      parents[assistantMessage.groupId ?? assistantMessage.id] = userMessage.id;
+      await chatService.updateConversationExtras(
+        conversation.id,
+        (cur) => ConversationBranchTree.writeToExtras(cur, parents),
+      );
+      if (chatController.currentConversation?.id == conversation.id) {
+        chatController.updateCurrentConversation(
+          chatService.getConversation(conversation.id),
+        );
+      }
     } catch (e) {
       return ChatActionResult.error(e.toString());
     }
@@ -2185,11 +2210,12 @@ class ChatActions {
 
     late final ({ChatMessage assistantMessage, String? runId}) begin;
     final targetGroupId = versioning.targetGroupId;
-    if (shouldBeginNewAssistantReply(
+    final createdNewAssistantGroup = shouldBeginNewAssistantReply(
       role: message.role,
       targetGroupId: targetGroupId,
       assistantAsNewReply: assistantAsNewReply,
-    )) {
+    );
+    if (createdNewAssistantGroup) {
       begin = await messageGenerationService.beginAssistantGeneration(
         expectedContextState: expectedContextState,
         conversationId: conversation.id,
@@ -2220,6 +2246,22 @@ class ChatActions {
       );
     }
     final assistantMessage = begin.assistantMessage;
+    if (createdNewAssistantGroup) {
+      final latestConv = chatService.getConversation(conversation.id);
+      final parents = Map<String, String>.from(
+        ConversationBranchTree.fromExtras(latestConv?.extras),
+      );
+      parents[assistantMessage.groupId ?? assistantMessage.id] = message.id;
+      await chatService.updateConversationExtras(
+        conversation.id,
+        (cur) => ConversationBranchTree.writeToExtras(cur, parents),
+      );
+      if (chatController.currentConversation?.id == conversation.id) {
+        chatController.updateCurrentConversation(
+          chatService.getConversation(conversation.id),
+        );
+      }
+    }
     _registerGenerationRun(assistantMessage.id, begin.runId);
     _activeAssistantMessages.put(assistantMessage);
 

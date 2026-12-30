@@ -29,6 +29,7 @@ import '../../../core/models/chat_input_data.dart';
 import '../../../core/models/chat_message.dart';
 import '../../../core/models/message_part.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_branch_tree.dart';
 import '../../../core/models/reasoning_request.dart';
 import '../../../core/models/workspace_binding.dart';
 import '../../../core/providers/workspace_provider.dart';
@@ -1913,7 +1914,7 @@ class HomePageController extends ChangeNotifier {
           _userMessageEditState?.messageId == editState.messageId) {
         _exitUserMessageEdit(clearDraft: false);
       }
-      await regenerateAtMessage(newMsg);
+      await regenerateAtMessage(newMsg, assistantAsNewReply: true);
       return ChatInputSubmissionResult.sent;
     }
     if (currentConversation == null) {
@@ -2418,6 +2419,17 @@ class HomePageController extends ChangeNotifier {
         versions.map((version) => version.id).toSet(),
     };
     if (deletedIds.isEmpty) return;
+    final visibleTurns = scope == MessageVersionDeleteScope.current
+        ? _chatController.collapsedMessages
+        : const <ChatMessage>[];
+    final currentTurnIdx = scope == MessageVersionDeleteScope.current
+        ? visibleTurns.indexWhere((m) => ContextHistory.group(m) == gid)
+        : -1;
+    final followingCount =
+        currentTurnIdx >= 0 && currentTurnIdx < visibleTurns.length - 1
+        ? visibleTurns.length - 1 - currentTurnIdx
+        : 0;
+
     final favorites = await _context
         .read<MessageFavoritesProvider?>()
         ?.countAmong(deletedIds);
@@ -2425,13 +2437,61 @@ class HomePageController extends ChangeNotifier {
         currentConversation?.id != message.conversationId) {
       return;
     }
-    final confirmed = await confirmMessageVersionDeletion(
+    final choice = await confirmMessageDeleteChoice(
       _context,
       scope,
       deletedIds.length,
       favorites: favorites ?? 0,
+      followingCount: followingCount,
     );
-    if (!confirmed || !_context.mounted) return;
+    if (choice == MessageDeleteChoice.cancel || !_context.mounted) return;
+
+    if (choice == MessageDeleteChoice.thisAndFollowing && currentTurnIdx >= 0) {
+      final tailMessageIds = <String>{
+        for (final m in visibleTurns.sublist(currentTurnIdx)) m.id,
+      };
+      final conversationId = message.conversationId;
+      for (var attempt = 0; attempt < 2; attempt++) {
+        final plan = await _viewModel.planMessageDeletion(
+          conversationId: conversationId,
+          messageIds: tailMessageIds,
+          deleteAllVersions: true,
+        );
+        if (!_context.mounted) return;
+        final approved = await confirmContextSourceMutation(
+          _context,
+          deleting: true,
+          chat: _chatService,
+          conversationId: conversationId,
+          removedGroups: plan.clearedVersionSelectionGroupIds,
+          groups: plan.groups.keys.toSet(),
+        );
+        if (approved == null || !_context.mounted) return;
+        final keepAtBottom = _scrollCtrl.isNearBottom();
+        final removed = await _viewModel.deleteMessages(
+          expectedContextState: approved,
+          conversationId: conversationId,
+          plan: plan,
+        );
+        if (removed.isEmpty && !plan.isEmpty) continue;
+        for (final id in removed) {
+          _translations.remove(id);
+        }
+        if (currentConversation?.id == conversationId && keepAtBottom) {
+          _scrollCtrl.positionAtBottomOnNextLayout();
+        }
+        notifyListeners();
+        return;
+      }
+      if (_context.mounted && currentConversation?.id == conversationId) {
+        showAppSnackBar(
+          _context,
+          message: AppLocalizations.of(_context)!.contextChanged,
+          type: NotificationType.warning,
+        );
+      }
+      return;
+    }
 
     final removesGroup = deletedIds.length == versions.length;
     String? approved;
@@ -2453,6 +2513,28 @@ class HomePageController extends ChangeNotifier {
         gid,
         keepAtBottom: keepAtBottom,
       );
+    }
+    if (removesGroup && choice == MessageDeleteChoice.singleOnly) {
+      final currentConv = _chatService.getConversation(message.conversationId);
+      final existingParents = ConversationBranchTree.fromExtras(
+        currentConv?.extras,
+      );
+      if (existingParents.isNotEmpty) {
+        final nextParents = ConversationBranchTree.reparentOnSingleDelete(
+          existingParents: existingParents,
+          deletedGroupId: gid,
+          deletedMessageIds: deletedIds,
+        );
+        await _chatService.updateConversationExtras(
+          message.conversationId,
+          (cur) => ConversationBranchTree.writeToExtras(cur, nextParents),
+        );
+        if (currentConversation?.id == message.conversationId) {
+          _viewModel.updateCurrentConversation(
+            _chatService.getConversation(message.conversationId),
+          );
+        }
+      }
     }
     try {
       final removedIds = await _viewModel.deleteMessageVersions(
@@ -2965,6 +3047,14 @@ class HomePageController extends ChangeNotifier {
       );
     }
 
+    final collapsedBeforeBranch = currentConversation?.id == conversation.id
+        ? List<ChatMessage>.of(_chatController.collapsedMessages)
+        : const <ChatMessage>[];
+    final previousBranchGroupId = original.groupId ?? original.id;
+    final previousBranchMsg = collapsedBeforeBranch
+        .where((m) => (m.groupId ?? m.id) == previousBranchGroupId)
+        .firstOrNull;
+
     final newMsg = await _chatService.appendMessageVersion(
       expectedContextState: approved,
       messageId: editState.messageId,
@@ -2976,8 +3066,30 @@ class HomePageController extends ChangeNotifier {
           : UiContextSubmission(input.uiContext!, omittedText: omittedText),
     );
     if (newMsg == null) return null;
+
+    if (previousBranchMsg != null && collapsedBeforeBranch.isNotEmpty) {
+      final latestConv = _chatService.getConversation(conversation.id);
+      final existingParents = ConversationBranchTree.fromExtras(
+        latestConv?.extras,
+      );
+      final linkedParents = ConversationBranchTree.linkExistingTail(
+        collapsedBeforeBranch: collapsedBeforeBranch,
+        branchGroupId: previousBranchGroupId,
+        previousBranchMessageId: previousBranchMsg.id,
+        existingParents: existingParents,
+      );
+      if (linkedParents.isNotEmpty) {
+        await _chatService.updateConversationExtras(
+          conversation.id,
+          (cur) => ConversationBranchTree.writeToExtras(cur, linkedParents),
+        );
+      }
+    }
     if (currentConversation?.id != conversation.id) return newMsg;
 
+    _viewModel.updateCurrentConversation(
+      _chatService.getConversation(conversation.id),
+    );
     if (await _chatController.openAroundPersistedMessage(newMsg)) {
       _viewModel.restoreMessageUiState();
     }

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import '../../../core/models/chat_message.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_branch_tree.dart';
 import '../../../core/services/chat/chat_service.dart';
 import '../../../core/services/screen_wakelock.dart';
 import 'message_render_model.dart';
@@ -1322,7 +1323,10 @@ class ChatController extends ChangeNotifier {
       out.add(selected ?? vers.last);
     }
 
-    return out;
+    final branchParents = ConversationBranchTree.fromExtras(
+      _currentConversation?.extras,
+    );
+    return ConversationBranchTree.filterCollapsed(out, branchParents);
   }
 
   /// Get messages collapsed by version (cached).

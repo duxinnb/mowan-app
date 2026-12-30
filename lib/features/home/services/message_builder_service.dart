@@ -19,6 +19,7 @@ import '../../../core/models/chat_message.dart';
 import '../../../core/models/context_operation.dart';
 import '../../../core/models/message_part.dart';
 import '../../../core/models/conversation.dart';
+import '../../../core/models/conversation_branch_tree.dart';
 import '../../../core/models/world_book.dart';
 import '../../../core/models/conversation_prompt_settings.dart';
 import '../../../core/services/world_book_activation.dart';
@@ -338,8 +339,9 @@ class MessageBuilderService {
   /// Collapse message versions to show only selected version per group.
   List<ChatMessage> collapseVersions(
     List<ChatMessage> items,
-    Map<String, int> versionSelections,
-  ) {
+    Map<String, int> versionSelections, {
+    Map<String, String>? branchParents,
+  }) {
     final Map<String, List<ChatMessage>> byGroup =
         <String, List<ChatMessage>>{};
     final List<String> order = <String>[];
@@ -375,6 +377,9 @@ class MessageBuilderService {
       out.add(selected ?? vers.last);
     }
 
+    if (branchParents != null && branchParents.isNotEmpty) {
+      return ConversationBranchTree.filterCollapsed(out, branchParents);
+    }
     return out;
   }
 
@@ -396,7 +401,13 @@ class MessageBuilderService {
     ({String providerId, String modelId})? claudeSource,
     String? googleProviderId,
   }) {
-    final source = collapseVersions(messages, versionSelections);
+    final source = collapseVersions(
+      messages,
+      versionSelections,
+      branchParents: ConversationBranchTree.fromExtras(
+        currentConversation?.extras,
+      ),
+    );
 
     final out = <Map<String, dynamic>>[];
 

@@ -27,6 +27,8 @@ import 'context_dialog.dart';
 
 enum MessageVersionDeleteScope { current, others, all }
 
+enum MessageDeleteChoice { cancel, singleOnly, thisAndFollowing }
+
 enum MessageMoreAction {
   toggleFavorite,
   regenerateSpeech,
@@ -41,6 +43,82 @@ enum MessageMoreAction {
 
   const MessageMoreAction([this.deleteScope]);
   final MessageVersionDeleteScope? deleteScope;
+}
+
+/// Like [confirmMessageVersionDeletion], but when deleting the current message
+/// and there are subsequent messages in the conversation ([followingCount] > 0),
+/// lets the user choose between deleting only this message or deleting this
+/// message and all following messages together.
+Future<MessageDeleteChoice> confirmMessageDeleteChoice(
+  BuildContext context,
+  MessageVersionDeleteScope scope,
+  int count, {
+  int favorites = 0,
+  int followingCount = 0,
+}) async {
+  if (scope != MessageVersionDeleteScope.current || followingCount <= 0) {
+    final ok = await confirmMessageVersionDeletion(
+      context,
+      scope,
+      count,
+      favorites: favorites,
+    );
+    return ok ? MessageDeleteChoice.singleOnly : MessageDeleteChoice.cancel;
+  }
+  final l10n = AppLocalizations.of(context)!;
+  final totalCount = followingCount + 1;
+  final result = await showDialog<MessageDeleteChoice>(
+    context: context,
+    builder: (ctx) => ContextDialog(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.homePageDeleteMessage,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: AppFontWeights.emphasis,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text('可以选择仅删除此条消息，或将此条及之后的 $totalCount 条消息全部删除。'),
+            if (favorites > 0) ...[
+              const SizedBox(height: 8),
+              Text(l10n.messageFavoritesDeleteNotice(favorites)),
+            ],
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                IosTextButton(
+                  label: l10n.homePageCancel,
+                  onPressed: () =>
+                      Navigator.of(ctx).pop(MessageDeleteChoice.cancel),
+                ),
+                IosTextButton(
+                  label: '仅删除此条',
+                  onPressed: () =>
+                      Navigator.of(ctx).pop(MessageDeleteChoice.singleOnly),
+                ),
+                IosTextButton(
+                  label: '删除此条及之后全部 ($totalCount)',
+                  color: Theme.of(ctx).colorScheme.error,
+                  onPressed: () => Navigator.of(
+                    ctx,
+                  ).pop(MessageDeleteChoice.thisAndFollowing),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+  return result ?? MessageDeleteChoice.cancel;
 }
 
 /// [favorites] is how many of the versions about to go are starred.
