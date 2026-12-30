@@ -50,7 +50,8 @@ jobs:
 
       - name: Prepare iSH sandbox artifacts
         run: |
-          brew install meson ninja llvm lld
+          brew install meson ninja llvm lld libarchive
+          export PKG_CONFIG_PATH="/opt/homebrew/opt/libarchive/lib/pkgconfig:/usr/local/opt/libarchive/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
           TARGET_SDK=iphoneos ios/sandbox/ensure_artifacts.sh
 
       - name: Build iOS Release (no codesign)
