@@ -74,6 +74,9 @@ class _OfficialAccountPageState extends State<OfficialAccountPage> {
     _loadPackages();
     if (auth.isLoggedIn) {
       await auth.refreshProfile(silent: true);
+      if (mounted) {
+        await auth.syncSubscriptionProvider(context.read<SettingsProvider>());
+      }
     } else {
       _loadRegisterConfig();
       _refreshCaptcha();
@@ -896,6 +899,8 @@ class _OfficialAccountPageState extends State<OfficialAccountPage> {
             ),
           ),
           const SizedBox(height: 14),
+          _buildSubscriptionSection(context, auth, cs),
+          const SizedBox(height: 14),
           SectionCard(
             children: [
               ListTile(
@@ -1002,6 +1007,173 @@ class _OfficialAccountPageState extends State<OfficialAccountPage> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildSubscriptionSection(
+    BuildContext context,
+    OfficialAuthProvider auth,
+    ColorScheme cs,
+  ) {
+    final cards = auth.activeSubCards;
+    final subModelCount = auth.lastSyncedSubModelCount;
+    return SectionCard(
+      padding: const EdgeInsets.all(14),
+      children: [
+        Row(
+          children: [
+            Icon(LucideIcons.crown, size: 18, color: cs.primary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                '我的订阅卡',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: AppFontWeights.semibold,
+                ),
+              ),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              onPressed: () async {
+                final settings = context.read<SettingsProvider>();
+                final count = await auth.syncSubscriptionProvider(settings);
+                if (!context.mounted) return;
+                showAppSnackBar(
+                  context,
+                  message: count > 0
+                      ? '已同步「轻舟订阅」专属供应商，共 $count 款订阅模型'
+                      : (auth.activeSubCards.isNotEmpty
+                            ? '全站通用订阅卡可直接使用「轻舟API」全部模型'
+                            : '当前暂无生效中的渠道/单模型订阅卡'),
+                  type: NotificationType.success,
+                );
+              },
+              child: const Text('刷新订阅', style: TextStyle(fontSize: 12)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (cards.isEmpty)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '暂无生效中的订阅卡。开通后将自动置顶「轻舟订阅」专属供应商，只显示已订阅模型。',
+                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                ),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  minimumSize: Size.zero,
+                ),
+                onPressed: () async {
+                  final uri = Uri.parse(
+                    'https://token.duxinapi.cn/console/sub-cards',
+                  );
+                  if (!await launchUrl(
+                    uri,
+                    mode: LaunchMode.externalApplication,
+                  )) {
+                    await launchUrl(uri, mode: LaunchMode.platformDefault);
+                  }
+                },
+                child: const Text('去开通', style: TextStyle(fontSize: 12)),
+              ),
+            ],
+          )
+        else ...[
+          if (subModelCount > 0)
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              decoration: BoxDecoration(
+                color: cs.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                '已自动置顶「轻舟订阅」专属供应商（仅含 $subModelCount 款订阅模型），选模型时直接排在最前面。',
+                style: TextStyle(fontSize: 12, color: cs.primary),
+              ),
+            ),
+          for (final card in cards)
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          card.planName.isNotEmpty
+                              ? card.planName
+                              : card.scopeLabel,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: AppFontWeights.semibold,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      Text(
+                        '剩 ¥${card.remainYuan.toStringAsFixed(2)} / ¥${card.totalYuan.toStringAsFixed(2)}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: AppFontWeights.semibold,
+                          color: cs.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          card.includedModels.isNotEmpty
+                              ? '${card.scopeLabel} · ${card.includedModels.length} 款模型'
+                              : card.scopeLabel,
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: cs.onSurfaceVariant,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (card.expiresAt.isNotEmpty)
+                        Text(
+                          '至 ${card.expiresAt.split(' ').first.split('T').first}',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ],
     );
   }
 

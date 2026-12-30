@@ -699,4 +699,156 @@ class OfficialAuthService {
           .timeout(_timeout);
     } catch (_) {}
   }
+
+  Future<OfficialSubCatalog> fetchSubscriptionCatalog(String token) async {
+    final res = await http
+        .get(_uri('/api/sub-cards/catalog'), headers: _headers(token))
+        .timeout(_timeout);
+    final data = _decodeResponse(res) as Map<String, dynamic>;
+    final enabled = data['enabled'] != false;
+
+    final rawPlans = (data['plans'] as List?) ?? const [];
+    final planById = <int, Map<String, dynamic>>{};
+    for (final item in rawPlans) {
+      if (item is Map) {
+        final m = item.cast<String, dynamic>();
+        final id = (m['id'] as num?)?.toInt();
+        if (id != null) planById[id] = m;
+      }
+    }
+
+    final rawCards = (data['my_cards'] as List?) ?? const [];
+    final activeCards = <OfficialSubCard>[];
+    final activeDisplayNames = <String>[];
+    final seenDisplay = <String>{};
+    var hasScopedActive = false;
+
+    for (final item in rawCards) {
+      if (item is! Map) continue;
+      final m = item.cast<String, dynamic>();
+      final eff = (m['effective_status'] ?? m['status'] ?? '').toString();
+      if (eff != 'active') continue;
+      final planId = (m['plan_id'] as num?)?.toInt();
+      final scopeType = (m['scope_type'] ?? 'all').toString();
+      final plan = planId != null ? planById[planId] : null;
+      final included = <String>[];
+      final rawIncluded = plan?['included_models'];
+      if (rawIncluded is List) {
+        for (final x in rawIncluded) {
+          final s = x?.toString().trim() ?? '';
+          if (s.isNotEmpty) included.add(s);
+        }
+      }
+      if (scopeType != 'all') {
+        hasScopedActive = true;
+        for (final dn in included) {
+          if (seenDisplay.add(dn)) activeDisplayNames.add(dn);
+        }
+      }
+      activeCards.add(
+        OfficialSubCard(
+          id: (m['id'] as num?)?.toInt() ?? 0,
+          planId: planId,
+          planName: (m['plan_name'] ?? '').toString(),
+          scopeType: scopeType,
+          scopeLabel: (m['scope_label'] ?? '').toString(),
+          remainYuan: (m['remain_yuan'] as num?)?.toDouble() ?? 0.0,
+          totalYuan: (m['total_yuan'] as num?)?.toDouble() ?? 0.0,
+          pctLeft: (m['pct_left'] as num?)?.toDouble() ?? 0.0,
+          expiresAt: (m['expires_at'] ?? '').toString(),
+          effectiveStatus: eff,
+          includedModels: included,
+        ),
+      );
+    }
+
+    final subscribedModelIds = <String>[];
+    if (hasScopedActive && activeDisplayNames.isNotEmpty) {
+      // Map display_name -> callable API model name via /api/user/models
+      final displayToName = <String, String>{};
+      final knownNames = <String>{};
+      try {
+        final mRes = await http
+            .get(_uri('/api/user/models'), headers: _headers(token))
+            .timeout(_timeout);
+        if (mRes.statusCode >= 200 && mRes.statusCode < 300) {
+          final mData = jsonDecode(utf8.decode(mRes.bodyBytes));
+          final list = mData is List
+              ? mData
+              : (mData is Map
+                    ? (mData['items'] ?? mData['models'] ?? mData['data'])
+                    : null);
+          if (list is List) {
+            for (final item in list) {
+              if (item is Map) {
+                final name = (item['name'] ?? item['id'] ?? '')
+                    .toString()
+                    .trim();
+                final disp = (item['display_name'] ?? name).toString().trim();
+                if (name.isNotEmpty) {
+                  knownNames.add(name);
+                  if (disp.isNotEmpty) displayToName[disp] = name;
+                  displayToName[name] = name;
+                }
+              }
+            }
+          }
+        }
+      } catch (_) {}
+
+      final seenIds = <String>{};
+      for (final dn in activeDisplayNames) {
+        final resolved = displayToName[dn] ?? (knownNames.contains(dn) ? dn : dn);
+        if (resolved.isNotEmpty && seenIds.add(resolved)) {
+          subscribedModelIds.add(resolved);
+        }
+      }
+    }
+
+    return OfficialSubCatalog(
+      enabled: enabled,
+      activeCards: activeCards,
+      subscribedModelIds: subscribedModelIds,
+    );
+  }
+}
+
+class OfficialSubCard {
+  final int id;
+  final int? planId;
+  final String planName;
+  final String scopeType;
+  final String scopeLabel;
+  final double remainYuan;
+  final double totalYuan;
+  final double pctLeft;
+  final String expiresAt;
+  final String effectiveStatus;
+  final List<String> includedModels;
+
+  const OfficialSubCard({
+    required this.id,
+    this.planId,
+    required this.planName,
+    required this.scopeType,
+    required this.scopeLabel,
+    required this.remainYuan,
+    required this.totalYuan,
+    required this.pctLeft,
+    required this.expiresAt,
+    required this.effectiveStatus,
+    this.includedModels = const [],
+  });
+}
+
+class OfficialSubCatalog {
+  final bool enabled;
+  final List<OfficialSubCard> activeCards;
+  final List<String> subscribedModelIds;
+
+  const OfficialSubCatalog({
+    required this.enabled,
+    required this.activeCards,
+    required this.subscribedModelIds,
+  });
 }

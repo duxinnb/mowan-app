@@ -8,6 +8,7 @@ class OfficialAuthProvider extends ChangeNotifier {
   static const String _tokenStorageKey = 'official_auth_token_v1';
   static const String _boundApiKeyStorageKey = 'official_bound_api_key_v1';
   static const String officialProviderKey = '轻舟API';
+  static const String subscriptionProviderKey = '轻舟订阅';
   static const String officialProviderBaseUrl = 'https://token.duxinapi.cn/v1';
 
   final OfficialAuthService service;
@@ -21,6 +22,11 @@ class OfficialAuthProvider extends ChangeNotifier {
   String? _lastError;
 
   int _lastSyncedModelCount = 0;
+  List<OfficialSubCard> _activeSubCards = const [];
+  int _lastSyncedSubModelCount = 0;
+
+  List<OfficialSubCard> get activeSubCards => _activeSubCards;
+  int get lastSyncedSubModelCount => _lastSyncedSubModelCount;
 
   OfficialAuthProvider({
     OfficialAuthService? service,
@@ -200,8 +206,58 @@ class OfficialAuthProvider extends ChangeNotifier {
       );
     }
     await syncOfficialModels(settings, apiKeyOverride: t);
+    await syncSubscriptionProvider(settings);
     notifyListeners();
     return t;
+  }
+
+  /// Syncs the dedicated top-pinned "轻舟订阅" provider containing ONLY the
+  /// models covered by the user's active channel/single-model subscription
+  /// cards, so subscribers don't have to scroll through hundreds of models.
+  Future<int> syncSubscriptionProvider(SettingsProvider settings) async {
+    final t = _token;
+    if (t == null || t.isEmpty) {
+      _activeSubCards = const [];
+      _lastSyncedSubModelCount = 0;
+      notifyListeners();
+      return 0;
+    }
+
+    try {
+      final catalog = await service.fetchSubscriptionCatalog(t);
+      _activeSubCards = catalog.activeCards;
+      final models = catalog.subscribedModelIds;
+      _lastSyncedSubModelCount = models.length;
+
+      if (models.isNotEmpty) {
+        final existing = settings.getProviderConfig(
+          subscriptionProviderKey,
+          defaultName: subscriptionProviderKey,
+        );
+        await settings.setProviderConfig(
+          subscriptionProviderKey,
+          existing.copyWith(
+            enabled: true,
+            baseUrl: officialProviderBaseUrl,
+            apiKey: t,
+            models: models,
+          ),
+        );
+        // Pin "轻舟订阅" to the very top of the provider list.
+        final currentOrder = List<String>.from(settings.providersOrder);
+        currentOrder.remove(subscriptionProviderKey);
+        currentOrder.insert(0, subscriptionProviderKey);
+        await settings.setProvidersOrder(currentOrder);
+      } else if (settings.providerConfigs.containsKey(subscriptionProviderKey)) {
+        await settings.removeProviderConfig(subscriptionProviderKey);
+      }
+
+      notifyListeners();
+      return models.length;
+    } catch (_) {
+      notifyListeners();
+      return _lastSyncedSubModelCount;
+    }
   }
 
   Future<int> syncOfficialModels(
@@ -263,6 +319,8 @@ class OfficialAuthProvider extends ChangeNotifier {
     _token = null;
     _boundApiKey = null;
     _profile = null;
+    _activeSubCards = const [];
+    _lastSyncedSubModelCount = 0;
     _lastError = null;
     await _secureStorage.delete(key: _tokenStorageKey);
     await _secureStorage.delete(key: _boundApiKeyStorageKey);
@@ -275,6 +333,9 @@ class OfficialAuthProvider extends ChangeNotifier {
           existing.copyWith(apiKey: ''),
         );
       }
+    }
+    if (settings.providerConfigs.containsKey(subscriptionProviderKey)) {
+      await settings.removeProviderConfig(subscriptionProviderKey);
     }
     notifyListeners();
   }
