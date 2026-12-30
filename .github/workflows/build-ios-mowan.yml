@@ -32,8 +32,14 @@ jobs:
         working-directory: ios
         run: pod install --repo-update
 
-      - name: Install iOS sandbox build tools
-        run: brew install meson ninja llvm lld
+      - name: Cache iSH sandbox artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ios/sandbox/build
+            ios/sandbox/resources/alpine-rootfs.zip
+            ios/sandbox/resources/libvdso.so.elf
+          key: ${{ runner.os }}-${{ runner.arch }}-ish-sandbox-${{ hashFiles('ios/sandbox/build_ish.sh', 'ios/sandbox/ensure_artifacts.sh', 'ios/sandbox/patches/*.patch', 'ios/sandbox/prepare_alpine_rootfs.sh', 'ios/sandbox/resources/VERSION') }}
 
       - name: Ensure shell scripts are executable
         run: |
@@ -41,6 +47,11 @@ jobs:
             perl -pi -e 's/\r\n/\n/g' "$f"
             chmod +x "$f"
           done
+
+      - name: Prepare iSH sandbox artifacts
+        run: |
+          brew install meson ninja llvm lld
+          TARGET_SDK=iphoneos ios/sandbox/ensure_artifacts.sh
 
       - name: Build iOS Release (no codesign)
         run: flutter build ios --release --no-codesign
