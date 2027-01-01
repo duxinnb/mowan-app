@@ -278,6 +278,28 @@ class _OfficialUsagePageState extends State<OfficialUsagePage> {
                       ),
                     ],
                   ),
+                  if (_items.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _summaryBox(
+                            cs,
+                            label: '平均首字延迟',
+                            value: _avgTtftLabel(),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _summaryBox(
+                            cs,
+                            label: '平均总耗时',
+                            value: _avgDurationLabel(),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -408,6 +430,51 @@ class _OfficialUsagePageState extends State<OfficialUsagePage> {
     );
   }
 
+  String _avgTtftLabel() {
+    final samples = [
+      for (final item in _items)
+        if (item.ttftMs != null && item.ttftMs! > 0) item.ttftMs!,
+    ];
+    if (samples.isEmpty) return '--';
+    final avg = samples.reduce((a, b) => a + b) ~/ samples.length;
+    return _formatDuration(avg);
+  }
+
+  String _avgDurationLabel() {
+    final samples = [
+      for (final item in _items)
+        if (item.durationMs > 0) item.durationMs,
+    ];
+    if (samples.isEmpty) return '--';
+    final avg = samples.reduce((a, b) => a + b) ~/ samples.length;
+    return _formatDuration(avg);
+  }
+
+  Widget _latencyBadge(
+    ColorScheme cs, {
+    required String label,
+    Color? color,
+  }) {
+    final fg = color ?? cs.onSurfaceVariant;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: fg.withValues(alpha: color != null ? 0.12 : 0.08),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: color != null
+              ? AppFontWeights.semibold
+              : AppFontWeights.regular,
+          color: fg,
+        ),
+      ),
+    );
+  }
+
   Widget _buildLogRow(ColorScheme cs, OfficialCallLogItem item) {
     final isOk = item.status == 'ok';
     final statusColor = isOk
@@ -416,6 +483,13 @@ class _OfficialUsagePageState extends State<OfficialUsagePage> {
     final statusLabel = isOk
         ? '成功'
         : (item.status == 'processing' ? '处理中' : '失败');
+    final ttft = item.ttftMs;
+    final ttftColor = ttft == null
+        ? null
+        : (ttft < 1500
+              ? Colors.green
+              : (ttft < 4000 ? Colors.orange : cs.error));
+    final tps = item.tokensPerSecond;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
@@ -465,6 +539,36 @@ class _OfficialUsagePageState extends State<OfficialUsagePage> {
           ),
           const SizedBox(height: 6),
           Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: [
+              if (ttft != null && ttft > 0)
+                _latencyBadge(
+                  cs,
+                  label: '首字 ${_formatDuration(ttft)}',
+                  color: ttftColor,
+                ),
+              _latencyBadge(
+                cs,
+                label: '总耗时 ${_formatDuration(item.durationMs)}',
+              ),
+              if (tps != null && tps > 0)
+                _latencyBadge(
+                  cs,
+                  label: '${tps.toStringAsFixed(1)} tok/s',
+                ),
+              if (item.cacheHitTokens > 0)
+                _latencyBadge(
+                  cs,
+                  label: '缓存命中 ${item.cacheHitTokens}',
+                  color: Colors.teal,
+                ),
+              if (item.source != null && item.source!.isNotEmpty)
+                _latencyBadge(cs, label: item.source!),
+            ],
+          ),
+          const SizedBox(height: 5),
+          Wrap(
             spacing: 12,
             runSpacing: 4,
             children: [
@@ -474,10 +578,6 @@ class _OfficialUsagePageState extends State<OfficialUsagePage> {
               ),
               Text(
                 '输入 ${item.promptTokens} / 输出 ${item.completionTokens}',
-                style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
-              ),
-              Text(
-                '耗时 ${_formatDuration(item.durationMs)}',
                 style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
               ),
               if (item.keyName != null && item.keyName!.isNotEmpty)

@@ -176,6 +176,8 @@ class _PickerResults {
     _ModelFilter filter, {
     required bool grouped,
     Set<ModelRoute>? checked,
+    String? channel,
+    Map<String, String> channelMap = const <String, String>{},
   }) {
     final favorites = <String, _PickerModel>{};
     final providers = <String, List<_PickerModel>>{};
@@ -184,6 +186,11 @@ class _PickerResults {
         filter != _ModelFilter.selected &&
         filter != _ModelFilter.favorites;
     for (final model in models) {
+      if (channel != null &&
+          channel.isNotEmpty &&
+          channelMap[model.id] != channel) {
+        continue;
+      }
       if (!model.matches(query)) continue;
       for (final cap in _ModelFilter.standard) {
         if (cap.accepts(model)) counts[cap] = counts[cap]! + 1;

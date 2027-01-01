@@ -16,6 +16,7 @@ import '../../../core/providers/assistant_provider.dart';
 import '../../../core/providers/model_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/services/chat/chat_service.dart';
+import '../../../core/services/auth/qingzhou_model_channels.dart';
 import '../../../core/services/haptics.dart';
 import '../../../core/services/media/media_models.dart';
 import '../../../core/services/model_spec/model_spec_resolver.dart';
@@ -347,6 +348,7 @@ class _ModelPickerState extends State<_ModelPicker> {
   final _filteredCollapsed = <String?>{};
   final _dockExpanded = <String?>{};
   var _filter = _ModelFilter.all;
+  String? _selectedChannel;
   var _sort = false;
   late List<_PickerModel> _models;
   bool _hasKeyGroups = false;
@@ -361,11 +363,25 @@ class _ModelPickerState extends State<_ModelPicker> {
     null => null,
   };
   bool get _filtering =>
-      _search.text.trim().isNotEmpty || _filter != _ModelFilter.all;
+      _search.text.trim().isNotEmpty ||
+      _filter != _ModelFilter.all ||
+      _selectedChannel != null;
   Set<String?> get _folded {
     if (_filtering) return Set.of(_filteredCollapsed);
     final saved = context.read<SettingsProvider>().collapsedModelSelectorGroups;
     return _dockExpanded.isEmpty ? saved : saved.difference(_dockExpanded);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    QingzhouModelChannels.instance.revision.addListener(_onChannelsChanged);
+    unawaited(QingzhouModelChannels.instance.ensureLoaded());
+  }
+
+  void _onChannelsChanged() {
+    if (!mounted) return;
+    setState(_applyFilters);
   }
 
   @override
@@ -431,18 +447,56 @@ class _ModelPickerState extends State<_ModelPicker> {
       _filter,
       grouped: widget.limitProviderKey == null,
       checked: _checked?.value,
+      channel: _selectedChannel,
+      channelMap: QingzhouModelChannels.instance.mapping,
     );
   }
 
   @override
   void dispose() {
+    QingzhouModelChannels.instance.revision.removeListener(_onChannelsChanged);
     _checked?.dispose();
     _focus.dispose();
     _search.dispose();
     super.dispose();
   }
 
-  void _resetFilters() => _changeFilter(_ModelFilter.all, clearSearch: true);
+  void _resetFilters() {
+    _selectedChannel = null;
+    _changeFilter(_ModelFilter.all, clearSearch: true);
+  }
+
+  void _selectChannel(String? channel) {
+    setState(() {
+      _selectedChannel = _selectedChannel == channel ? null : channel;
+      _sort = false;
+      _filteredCollapsed.clear();
+      _dockExpanded.clear();
+      _applyFilters();
+    });
+    _list.currentState?.resetPosition();
+    if (widget.desktop) _focus.requestFocus();
+  }
+
+  List<({String name, int count})> _availableChannels() {
+    final map = QingzhouModelChannels.instance.mapping;
+    if (map.isEmpty) return const [];
+    final counts = <String, int>{};
+    final seenIds = <String>{};
+    for (final m in _models) {
+      if (!seenIds.add(m.id)) continue;
+      final ch = map[m.id];
+      if (ch != null && ch.isNotEmpty) {
+        counts[ch] = (counts[ch] ?? 0) + 1;
+      }
+    }
+    if (counts.length < 2) return const [];
+    final list = [
+      for (final e in counts.entries) (name: e.key, count: e.value),
+    ];
+    list.sort((a, b) => b.count.compareTo(a.count));
+    return list;
+  }
 
   void _changeFilter(_ModelFilter filter, {bool clearSearch = false}) {
     if (clearSearch) _search.clear();
@@ -654,7 +708,16 @@ class _ModelPickerState extends State<_ModelPicker> {
           )
         : null;
     final pinned = desktop && widget.pinInheritAction && inherit != null;
-    final header = _checked != null || pinned
+    final channels = _availableChannels();
+    final channelBar = channels.isEmpty
+        ? null
+        : _ChannelFilterBar(
+            channels: channels,
+            selected: _selectedChannel,
+            onSelect: _selectChannel,
+            desktop: desktop,
+          );
+    final header = _checked != null || pinned || channelBar != null
         ? Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -672,6 +735,7 @@ class _ModelPickerState extends State<_ModelPicker> {
                   },
                 ),
               toolbar,
+              if (channelBar != null) channelBar,
               if (pinned)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -761,6 +825,90 @@ class _ModelPickerState extends State<_ModelPicker> {
               onSettings: _providerSettings,
             )
           : null,
+    );
+  }
+}
+
+class _ChannelFilterBar extends StatelessWidget {
+  const _ChannelFilterBar({
+    required this.channels,
+    required this.selected,
+    required this.onSelect,
+    required this.desktop,
+  });
+
+  final List<({String name, int count})> channels;
+  final String? selected;
+  final ValueChanged<String?> onSelect;
+  final bool desktop;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final dark = cs.brightness == Brightness.dark;
+    final padH = desktop ? 12.0 : 14.0;
+
+    Widget chip({
+      required String label,
+      required bool active,
+      required VoidCallback onTap,
+    }) {
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            color: active
+                ? cs.primary.withValues(alpha: dark ? 0.24 : 0.14)
+                : cs.surfaceContainerHighest.withValues(
+                    alpha: dark ? 0.55 : 0.65,
+                  ),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: active
+                  ? cs.primary.withValues(alpha: 0.55)
+                  : cs.outlineVariant.withValues(alpha: 0.22),
+              width: 0.8,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: active
+                  ? AppFontWeights.semibold
+                  : AppFontWeights.regular,
+              color: active ? cs.primary : cs.onSurface.withValues(alpha: 0.78),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return SizedBox(
+      height: 36,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: padH, vertical: 3),
+        itemCount: channels.length + 1,
+        separatorBuilder: (_, _) => const SizedBox(width: 6),
+        itemBuilder: (_, index) {
+          if (index == 0) {
+            return chip(
+              label: '全部渠道',
+              active: selected == null,
+              onTap: () => onSelect(null),
+            );
+          }
+          final ch = channels[index - 1];
+          return chip(
+            label: '${ch.name} (${ch.count})',
+            active: selected == ch.name,
+            onTap: () => onSelect(ch.name),
+          );
+        },
+      ),
     );
   }
 }

@@ -153,8 +153,13 @@ class OfficialCallLogItem {
   final int promptTokens;
   final int completionTokens;
   final int totalTokens;
+  final int cacheHitTokens;
   final double billedCredits;
   final int durationMs;
+  final int? ttftMs;
+  final int? decodeMs;
+  final bool stream;
+  final String? source;
   final String? keyName;
   final String error;
 
@@ -168,17 +173,43 @@ class OfficialCallLogItem {
     required this.promptTokens,
     required this.completionTokens,
     required this.totalTokens,
+    this.cacheHitTokens = 0,
     required this.billedCredits,
     required this.durationMs,
+    this.ttftMs,
+    this.decodeMs,
+    this.stream = false,
+    this.source,
     this.keyName,
     required this.error,
   });
 
   double get billedYuan => billedCredits / 100.0;
 
+  double? get tokensPerSecond {
+    if (completionTokens <= 0) return null;
+    final ms = (decodeMs != null && decodeMs! > 0)
+        ? decodeMs!
+        : (ttftMs != null && durationMs > ttftMs!
+              ? durationMs - ttftMs!
+              : durationMs);
+    if (ms <= 0) return null;
+    return completionTokens / (ms / 1000.0);
+  }
+
   factory OfficialCallLogItem.fromJson(Map<String, dynamic> json) {
     final model = (json['model'] ?? '').toString();
     final display = (json['display_name'] ?? '').toString();
+    final rawSource = json['source'];
+    String? sourceLabel;
+    if (rawSource is String && rawSource.trim().isNotEmpty) {
+      sourceLabel = rawSource.trim();
+    } else if (rawSource is Map) {
+      final lbl = (rawSource['label'] ?? rawSource['name'] ?? rawSource['type'])
+          ?.toString()
+          .trim();
+      if (lbl != null && lbl.isNotEmpty) sourceLabel = lbl;
+    }
     return OfficialCallLogItem(
       id: (json['id'] as num?)?.toInt() ?? 0,
       createdAt: (json['created_at'] ?? '').toString(),
@@ -189,8 +220,13 @@ class OfficialCallLogItem {
       promptTokens: (json['prompt_tokens'] as num?)?.toInt() ?? 0,
       completionTokens: (json['completion_tokens'] as num?)?.toInt() ?? 0,
       totalTokens: (json['total_tokens'] as num?)?.toInt() ?? 0,
+      cacheHitTokens: (json['cache_hit_tokens'] as num?)?.toInt() ?? 0,
       billedCredits: (json['billed_credits'] as num?)?.toDouble() ?? 0.0,
       durationMs: (json['duration_ms'] as num?)?.toInt() ?? 0,
+      ttftMs: (json['ttft_ms'] as num?)?.toInt(),
+      decodeMs: (json['decode_ms'] as num?)?.toInt(),
+      stream: json['stream'] == true,
+      source: sourceLabel,
       keyName: json['key_name']?.toString(),
       error: (json['error'] ?? '').toString(),
     );

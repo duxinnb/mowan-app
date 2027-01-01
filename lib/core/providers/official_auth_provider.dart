@@ -81,7 +81,7 @@ class OfficialAuthProvider extends ChangeNotifier {
       );
       await _saveAuth(result);
       await refreshProfile(silent: true);
-      await ensureBoundApiKey(settings);
+      await ensureBoundApiKey(settings, forceNew: true);
     } catch (e) {
       _lastError = e.toString();
       rethrow;
@@ -100,7 +100,7 @@ class OfficialAuthProvider extends ChangeNotifier {
       final result = await service.loginWithEmailCode(email: email, code: code);
       await _saveAuth(result);
       await refreshProfile(silent: true);
-      await ensureBoundApiKey(settings);
+      await ensureBoundApiKey(settings, forceNew: true);
     } catch (e) {
       _lastError = e.toString();
       rethrow;
@@ -124,7 +124,7 @@ class OfficialAuthProvider extends ChangeNotifier {
       );
       await _saveAuth(result);
       await refreshProfile(silent: true);
-      await ensureBoundApiKey(settings);
+      await ensureBoundApiKey(settings, forceNew: true);
     } catch (e) {
       _lastError = e.toString();
       rethrow;

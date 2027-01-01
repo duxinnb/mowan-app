@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart' show CancelToken;
 import '../utils/provider_url.dart';
 import '../services/auth/provider_oauth_service.dart';
+import '../services/auth/official_auth_service.dart';
+import '../services/auth/qingzhou_model_channels.dart';
 import '../services/auth/claude_oauth_request.dart';
 export '../models/model_spec.dart';
 
@@ -128,6 +130,84 @@ class OpenAIProvider extends BaseProvider {
     final client = providerHttpClient(cfg, cancelToken: cancelToken);
     try {
       final uri = Uri.parse(_Http.modelsUrl(cfg));
+      final isQingzhouHost = uri.host.toLowerCase() == 'token.duxinapi.cn';
+      final isDirectJwtOrEmpty =
+          key.isEmpty || (!key.startsWith('sk-') && !key.startsWith('xlh-'));
+
+      Future<List<ModelSpec>> fetchQingzhouModels() async {
+        final isSubProvider =
+            cfg.id == '轻舟订阅' || cfg.name == '轻舟订阅';
+        if (isSubProvider && key.isNotEmpty) {
+          try {
+            final catalog = await OfficialAuthService()
+                .fetchSubscriptionCatalog(key);
+            if (catalog.subscribedModelIds.isNotEmpty) {
+              await replaceMetadata(const []);
+              return [
+                for (final id in catalog.subscribedModelIds)
+                  _resolver.spec(cfg, id),
+              ];
+            }
+          } catch (_) {}
+        }
+        final qzUri = Uri.https('token.duxinapi.cn', '/api/user/models');
+        final qzHeaders = <String, String>{
+          'Accept': 'application/json',
+          if (key.isNotEmpty) 'Authorization': 'Bearer $key',
+        };
+        final qzRes = await client.get(qzUri, headers: qzHeaders);
+        if (qzRes.statusCode < 200 || qzRes.statusCode >= 300) {
+          throw _Http.listFailure(qzRes.statusCode, qzRes.reasonPhrase, qzUri);
+        }
+        final decoded = jsonDecode(utf8.decode(qzRes.bodyBytes));
+        final rawList = decoded is List
+            ? decoded
+            : (decoded is Map
+                  ? (decoded['items'] ?? decoded['models'] ?? decoded['data'])
+                  : null);
+        final rows = <({String id, Map<String, dynamic> json})>[];
+        final seen = <String>{};
+        if (rawList is List) {
+          await QingzhouModelChannels.instance.updateFromRawList(rawList);
+          for (final item in rawList) {
+            if (item is Map) {
+              final m = item.cast<String, dynamic>();
+              final id = (m['name'] ?? m['id'] ?? m['model'] ?? '')
+                  .toString()
+                  .trim();
+              if (id.isNotEmpty && seen.add(id)) {
+                rows.add((id: id, json: m));
+              }
+            } else if (item is String) {
+              final id = item.trim();
+              if (id.isNotEmpty && seen.add(id)) {
+                rows.add((id: id, json: {'id': id, 'name': id}));
+              }
+            }
+          }
+        }
+        await replaceMetadata(rows);
+        return [
+          for (final row in rows)
+            _resolver.spec(
+              cfg,
+              row.id,
+              displayName: switch ((
+                row.json['display_name'],
+                row.json['name'],
+              )) {
+                (final String label, _) when label.trim().isNotEmpty => label,
+                (_, final String label) when label.trim().isNotEmpty => label,
+                _ => row.id,
+              },
+            ),
+        ];
+      }
+
+      if (isQingzhouHost && isDirectJwtOrEmpty) {
+        return await fetchQingzhouModels();
+      }
+
       final headers = <String, String>{};
       if (key.isNotEmpty) headers['Authorization'] = 'Bearer $key';
       final mergedHeaders = _Http.modelListHeaders(cfg, headers);
@@ -147,6 +227,9 @@ class OpenAIProvider extends BaseProvider {
             )
           : uri;
       final res = await client.get(listUri, headers: mergedHeaders);
+      if (res.statusCode == 401 && isQingzhouHost) {
+        return await fetchQingzhouModels();
+      }
       if (res.statusCode >= 200 && res.statusCode < 300) {
         final catalogRows = _Http.compatibleModelRows(
           jsonDecode(utf8.decode(res.bodyBytes)),
@@ -616,6 +699,7 @@ class ProviderManager {
         final headers = <String, String>{
           'Authorization': 'Bearer $apiKey',
           'Content-Type': 'application/json',
+          ...providerDefaultHeaders(cfg),
           ...?providerSessionHeaders(cfg),
         };
         headers.addAll(_customHeaders(cfg, modelId));
