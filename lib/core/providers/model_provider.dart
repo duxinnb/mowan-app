@@ -150,12 +150,18 @@ class OpenAIProvider extends BaseProvider {
             }
           } catch (_) {}
         }
-        final qzUri = Uri.https('token.duxinapi.cn', '/api/user/models');
+        var qzUri = Uri.https('token.duxinapi.cn', '/api/pub/models');
         final qzHeaders = <String, String>{
           'Accept': 'application/json',
           if (key.isNotEmpty) 'Authorization': 'Bearer $key',
         };
-        final qzRes = await client.get(qzUri, headers: qzHeaders);
+        var qzRes = await client.get(qzUri, headers: qzHeaders);
+        var preserveOrder = true;
+        if (qzRes.statusCode < 200 || qzRes.statusCode >= 300) {
+          qzUri = Uri.https('token.duxinapi.cn', '/api/user/models');
+          qzRes = await client.get(qzUri, headers: qzHeaders);
+          preserveOrder = false;
+        }
         if (qzRes.statusCode < 200 || qzRes.statusCode >= 300) {
           throw _Http.listFailure(qzRes.statusCode, qzRes.reasonPhrase, qzUri);
         }
@@ -168,7 +174,10 @@ class OpenAIProvider extends BaseProvider {
         final rows = <({String id, Map<String, dynamic> json})>[];
         final seen = <String>{};
         if (rawList is List) {
-          await QingzhouModelChannels.instance.updateFromRawList(rawList);
+          await QingzhouModelChannels.instance.updateFromRawList(
+            rawList,
+            preserveOrder: preserveOrder,
+          );
           for (final item in rawList) {
             if (item is Map) {
               final m = item.cast<String, dynamic>();

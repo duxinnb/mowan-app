@@ -494,7 +494,12 @@ class _ModelPickerState extends State<_ModelPicker> {
     final list = [
       for (final e in counts.entries) (name: e.key, count: e.value),
     ];
-    list.sort((a, b) => b.count.compareTo(a.count));
+    list.sort((a, b) {
+      final oa = QingzhouModelChannels.instance.orderIndexOf(a.name);
+      final ob = QingzhouModelChannels.instance.orderIndexOf(b.name);
+      if (oa != ob) return oa.compareTo(ob);
+      return b.count.compareTo(a.count);
+    });
     return list;
   }
 

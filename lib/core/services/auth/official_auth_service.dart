@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
+import 'qingzhou_model_channels.dart';
+
 class OfficialApiException implements Exception {
   final int statusCode;
   final String message;
@@ -624,14 +626,23 @@ class OfficialAuthService {
 
     try {
       final res = await http
-          .get(_uri('/v1/models'), headers: _headers(apiKey))
+          .get(_uri('/api/pub/models'), headers: _headers(jwtToken))
           .timeout(_timeout);
       if (res.statusCode >= 200 && res.statusCode < 300) {
         final data = jsonDecode(utf8.decode(res.bodyBytes));
-        if (data is Map && data['data'] is List) {
-          for (final item in data['data'] as List) {
+        final list = data is List
+            ? data
+            : (data is Map
+                  ? (data['items'] ?? data['models'] ?? data['data'])
+                  : null);
+        if (list is List && list.isNotEmpty) {
+          await QingzhouModelChannels.instance.updateFromRawList(
+            list,
+            preserveOrder: true,
+          );
+          for (final item in list) {
             if (item is Map) {
-              addId(item['id'] ?? item['name'] ?? item['model']);
+              addId(item['name'] ?? item['id'] ?? item['model']);
             } else if (item is String) {
               addId(item);
             }
@@ -653,9 +664,33 @@ class OfficialAuthService {
                     ? (data['items'] ?? data['models'] ?? data['data'])
                     : null);
           if (list is List) {
+            await QingzhouModelChannels.instance.updateFromRawList(
+              list,
+              preserveOrder: false,
+            );
             for (final item in list) {
               if (item is Map) {
                 addId(item['name'] ?? item['id'] ?? item['model']);
+              } else if (item is String) {
+                addId(item);
+              }
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (ids.isEmpty && apiKey.isNotEmpty) {
+      try {
+        final res = await http
+            .get(_uri('/v1/models'), headers: _headers(apiKey))
+            .timeout(_timeout);
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          final data = jsonDecode(utf8.decode(res.bodyBytes));
+          if (data is Map && data['data'] is List) {
+            for (final item in data['data'] as List) {
+              if (item is Map) {
+                addId(item['id'] ?? item['name'] ?? item['model']);
               } else if (item is String) {
                 addId(item);
               }
